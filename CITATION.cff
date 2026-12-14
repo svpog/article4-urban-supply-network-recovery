@@ -1,0 +1,96 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software or any artifact in this repository, please cite
+  the software release. The companion research manuscript is in preparation;
+  update the citation to its final bibliographic record once published.
+title: "Urban supply network resilience and multi-agent recovery"
+abstract: >-
+  Reproducibility package for the research article "Urban Supply Network
+  Resilience through Distributed Multi-Agent Recovery: The Role of Local
+  Information, Coordination and Repair Capacity" (manuscript, 2026).
+  Contains generator code for urban, hierarchical and dense supply
+  networks, implementations of six recovery architectures (C1, L1,
+  C3-static, C3-greedy, G3, L3), the FAIR and U1 matched experimental
+  programs, the statistical analysis pipeline (lower-tail CVaR, paired
+  and stratified-paired bootstrap, non-inferiority intervals), and the
+  archival aggregated results that support the numerical claims of the
+  manuscript.
+type: software
+version: 1.0.0
+doi: "10.5281/zenodo.25183609"
+date-released: "2026-12-14"
+license: MIT
+repository-code: "https://github.com/svpog/article4-urban-supply-network-recovery"
+keywords:
+  - supply chain resilience
+  - urban logistics
+  - multi-agent recovery
+  - token coordination
+  - lower-tail CVaR
+  - graph-flow model
+  - spatial disruptions
+  - non-inferiority bootstrap
+authors:
+  - family-names: Pohorielov
+    given-names: Stanislav
+    orcid: "https://orcid.org/0000-0002-0189-8655"
+    affiliation: "National Technical University 'Kharkiv Polytechnic Institute'"
+  - family-names: Yanovskyi
+    given-names: Oleksii
+    orcid: "https://orcid.org/0009-0002-4310-2843"
+    affiliation: "National Technical University 'Kharkiv Polytechnic Institute'"
+references:
+  - type: unpublished
+    title: >-
+      Urban Supply Network Resilience through Distributed Multi-Agent Recovery:
+      The Role of Local Information, Coordination and Repair Capacity
+    year: 2026
+    status: in-preparation
+    notes: >-
+      Companion manuscript supported by this software. Not yet published;
+      journal, volume, issue and DOI will be added to this record after
+      acceptance. Until then, prefer citing the software release.
+    authors:
+      - family-names: Pohorielov
+        given-names: Stanislav
+        orcid: "https://orcid.org/0000-0002-0189-8655"
+        affiliation: "National Technical University 'Kharkiv Polytechnic Institute'"
+      - family-names: Akhiiezer
+        given-names: Olena
+        orcid: "https://orcid.org/0000-0002-7087-9749"
+        affiliation: "National Technical University 'Kharkiv Polytechnic Institute'"
+      - family-names: Bronin
+        given-names: Serhii
+        orcid: "https://orcid.org/0000-0003-3094-0450"
+        affiliation: "National Technical University 'Kharkiv Polytechnic Institute'"
+      - family-names: Shyshkin
+        given-names: Mykhailo
+        orcid: "https://orcid.org/0000-0002-2276-7259"
+        affiliation: "National Technical University 'Kharkiv Polytechnic Institute'"
+      - family-names: Yanovskyi
+        given-names: Oleksii
+        orcid: "https://orcid.org/0009-0002-4310-2843"
+        affiliation: "National Technical University 'Kharkiv Polytechnic Institute'"
+  - type: software
+    title: "Supply chain resilience under stochastic disruptions"
+    authors:
+      - family-names: Pohorielov
+        given-names: Stanislav
+      - family-names: Yanovskyi
+        given-names: Oleksii
+    version: "1.0.0"
+    year: 2026
+    license: MIT
+    repository-code: "https://github.com/svpog/supply-chain-resilience-benchmark"
+  - type: software
+    title: "Supply network multi-horizon risk assessment"
+    authors:
+      - family-names: Yanovskyi
+        given-names: Oleksii
+      - family-names: Pohorielov
+        given-names: Stanislav
+    version: "1.1.0"
+    year: 2026
+    license: MIT
+    doi: "10.5281/zenodo.25149935"
+    repository-code: "https://github.com/svpog/article5-supply-network-multihorizon-risk"

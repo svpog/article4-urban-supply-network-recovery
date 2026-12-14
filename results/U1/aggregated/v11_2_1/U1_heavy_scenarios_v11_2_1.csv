@@ -1,0 +1,17 @@
+N,regime,config,n_Q1_zero,n_Q1_below_half,n_total
+80,D_random,C1,0,0,200
+80,D_random,C3-greedy,0,0,200
+80,D_random,G3,0,0,200
+80,D_random,L3,0,0,200
+80,D_spatial,C1,0,0,200
+80,D_spatial,C3-greedy,0,0,200
+80,D_spatial,G3,0,0,200
+80,D_spatial,L3,0,0,200
+160,D_random,C1,0,0,200
+160,D_random,C3-greedy,0,0,200
+160,D_random,G3,0,0,200
+160,D_random,L3,0,0,200
+160,D_spatial,C1,0,0,200
+160,D_spatial,C3-greedy,0,0,200
+160,D_spatial,G3,0,0,200
+160,D_spatial,L3,0,0,200

@@ -1,0 +1,93 @@
+=============================================================
+M2: K-SCALING — BCG SATURATION (coord_greedy, token, r=2)
+=============================================================
+
+--- SANITY ---
+K=1 vs M0 fg_local_r2:  hierarchical=+0.0002  dense=-0.0011  hub=+0.0003  reserved=+0.0037  [PASS]
+K=3 vs M1 coord_greedy: hierarchical=+0.0002  dense=+0.0001  hub=+0.0006  reserved=-0.0004  [PASS]
+Monotonicity:           PASS
+K=10 drop stop check:   PASS
+
+NOTE: PV(K)/CV_strat(K) not estimable under fixed coord_greedy design.
+      These metrics require random_agent(K) data. See Patch v4.5.
+
+--- rho_CVaR(K) ---
+                  1      2      3      5     10  fg_R1  rand_R1
+topology                                                       
+hierarchical 0.9562 0.9758 0.9823 0.9870 0.9900 0.9583   0.9272
+dense        0.9856 0.9913 0.9930 0.9944 0.9954 0.9868   0.9696
+hub          0.9799 0.9864 0.9881 0.9896 0.9902 0.9778   0.9232
+reserved     0.9568 0.9759 0.9823 0.9873 0.9903 0.9583   0.9139
+
+--- BCG(K) = coord_greedy(K) - fg_R1 ---
+K_agents          1       2       3       5       10
+topology                                            
+hierarchical -0.0021 +0.0175 +0.0239 +0.0287 +0.0316
+dense        -0.0013 +0.0045 +0.0062 +0.0075 +0.0085
+hub          +0.0021 +0.0086 +0.0102 +0.0118 +0.0124
+reserved     -0.0014 +0.0176 +0.0241 +0.0290 +0.0321
+
+--- AE(K_next) per added agent ---
+    topology  from_K  to_K  delta_total  delta_per_agent  below_epsilon
+hierarchical       1     2     0.019581         0.019581          False
+hierarchical       2     3     0.006443         0.006443          False
+hierarchical       3     5     0.004769         0.002384          False
+hierarchical       5    10     0.002937         0.000587           True
+       dense       1     2     0.005743         0.005743          False
+       dense       2     3     0.001693         0.001693           True
+       dense       3     5     0.001376         0.000688           True
+       dense       5    10     0.000990         0.000198           True
+         hub       1     2     0.006576         0.006576          False
+         hub       2     3     0.001611         0.001611           True
+         hub       3     5     0.001536         0.000768           True
+         hub       5    10     0.000656         0.000131           True
+    reserved       1     2     0.019050         0.019050          False
+    reserved       2     3     0.006449         0.006449          False
+    reserved       3     5     0.004965         0.002482          False
+    reserved       5    10     0.003054         0.000611           True
+
+--- SATURATION POINTS ---
+    topology  K_star_BCG  BCG_at_K_star  K_star_AE  AE_next_per_agent  AE_epsilon saturation_cluster
+hierarchical           2       0.017479          5           0.000587    0.002000               slow
+       dense           2       0.004465          2           0.001693    0.002000               fast
+         hub           1       0.002062          2           0.001611    0.002000               fast
+    reserved           2       0.017606          5           0.000611    0.002000               slow
+CONSENSUS K*_BCG (majority): 2
+
+--- SPEARMAN r(K, rho) ON RAW RUNS ---
+    topology metric  spearman_r  p_value    n
+hierarchical    rho    0.651508 0.000000  980
+       dense    rho    0.276318 0.000000 1000
+         hub    rho    0.250036 0.000000 1000
+    reserved    rho    0.684026 0.000000  960
+
+--- PAIRED WILCOXON, BONFERRONI ---
+    topology  K_left  K_right  n_pairs  median_delta  W_statistic     p_value  p_value_adj_bonferroni  significant_adj
+hierarchical       1        2      196    0.00825083        19306 3.24038e-34             5.18461e-33             True
+hierarchical       2        3      196    0.00270027        19306 3.18229e-34             5.09167e-33             True
+hierarchical       3        5      196    0.00210021        19306 3.11793e-34              4.9887e-33             True
+hierarchical       5       10      196    0.00150015        17578 9.00039e-33             1.44006e-31             True
+       dense       1        2      200   0.000990099        12561  3.6073e-28             5.77168e-27             True
+       dense       2        3      200             0         4465 1.43867e-17             2.30188e-16             True
+       dense       3        5      200             0         2850 1.81881e-14              2.9101e-13             True
+       dense       5       10      200             0         1225 3.99711e-10             6.39537e-09             True
+         hub       1        2      200     0.0019802        13695 3.67926e-29             5.88682e-28             True
+         hub       2        3      200    0.00039604         6555 7.13245e-21             1.14119e-19             True
+         hub       3        5      200   9.90099e-05         5050 1.56252e-18             2.50003e-17             True
+         hub       5       10      200             0          820 1.48928e-08             2.38285e-07             True
+    reserved       1        2      192    0.00810081        18528 1.46454e-33             2.34327e-32             True
+    reserved       2        3      192    0.00270027        18528 1.43173e-33             2.29077e-32             True
+    reserved       3        5      192    0.00210021        18528 1.41068e-33             2.25709e-32             True
+    reserved       5       10      192    0.00150015        16836 4.16848e-32             6.66957e-31             True
+
+--- HYPOTHESIS STATUS ---
+HM2 (K*_AE ≤ 5): CONFIRMED
+K*_BCG (мінімальне K для BCG>0): consensus=2
+
+--- ПАРАМЕТР ДЛЯ M3/I1/M4 ---
+K* (рекомендований): 3
+Обґрунтування: K*_BCG consensus=2, але K=3 уже протестовано і закрито в M1; K=2 дає BCG>0, проте без M1-рівня верифікації. Для M3/I1/M4 лишаємо K=3.
+
+--- RUN SUMMARY ---
+Total rows: 4000; valid: 3940; invalid: 60
+All sanity passed: True

@@ -1,0 +1,55 @@
+{
+  "article": 4,
+  "series_id": "I1",
+  "description": "Information value (paired): r=2 vs r=inf",
+  "depends_on": [
+    "M0",
+    "M2",
+    "M3"
+  ],
+  "timestamp_utc": "2026-05-21T04:38:51Z",
+  "git_commit_hash": "54ec523da8339698481e86c9400db9aa6b1e74fa",
+  "python_version": "3.13.5",
+  "N": 50,
+  "M": 200,
+  "T": 100,
+  "mu": 1,
+  "K_agents": 3,
+  "K_values_tested": [
+    3
+  ],
+  "r_visibility": [
+    2,
+    null
+  ],
+  "disruption_type": "node_failure",
+  "p_v": 0.2,
+  "topologies": [
+    "dense",
+    "hierarchical",
+    "hub",
+    "reserved"
+  ],
+  "strategies_tested": [
+    "coord_greedy"
+  ],
+  "coordination_modes": [
+    "token"
+  ],
+  "benchmark_flow_greedy_r1": {
+    "dense": 0.9868316831683168,
+    "hierarchical": 0.9583291662499582,
+    "hub": 0.9778064806480646,
+    "reserved": 0.9582624929159582
+  },
+  "benchmark_random_r1": {
+    "dense": 0.9696435643564356,
+    "hierarchical": 0.9272260559389272,
+    "hub": 0.9231845184518452,
+    "reserved": 0.9138780544721138
+  },
+  "r_star_from_M0": 2,
+  "elapsed_seconds": 333.95,
+  "K_star_from_M2": 3,
+  "coordination_mode_from_M3": "token"
+}

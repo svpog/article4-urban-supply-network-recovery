@@ -1,0 +1,5 @@
+topology,rank1,rank2,rank3,rank4
+dense,auction,broadcast,token,independent
+hierarchical,token,auction,broadcast,independent
+hub,auction,broadcast,token,independent
+reserved,auction,broadcast,token,independent

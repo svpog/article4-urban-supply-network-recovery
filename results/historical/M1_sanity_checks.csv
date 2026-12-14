@@ -1,0 +1,4 @@
+check,condition,passed,min_margin
+throughput,random_agent(K3) > random_R1(K1) + 0.010,True,0.005653465346535
+coordination,coord_greedy > random_agent at same K,True,0.0076138613861381765
+isolation,coord_greedy > local_greedy independent at same K,True,0.007999999999999785

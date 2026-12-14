@@ -1,0 +1,61 @@
+{
+  "article": 4,
+  "series_id": "M2",
+  "description": "Multi-agent K scaling — BCG and AE saturation points",
+  "depends_on": [
+    "M0",
+    "M1"
+  ],
+  "timestamp_utc": "2026-05-20T14:35:20Z",
+  "git_commit_hash": "80e8dcc4b1fc0b29ae105d1eb28e0fa6e6995df3",
+  "python_version": "3.13.5",
+  "N": 50,
+  "M": 200,
+  "T": 100,
+  "mu": 1,
+  "K_agents": [
+    1,
+    2,
+    3,
+    5,
+    10
+  ],
+  "K_values_tested": [
+    1,
+    2,
+    3,
+    5,
+    10
+  ],
+  "r_visibility": 2,
+  "disruption_type": "node_failure",
+  "p_v": 0.2,
+  "topologies": [
+    "dense",
+    "hierarchical",
+    "hub",
+    "reserved"
+  ],
+  "strategies_tested": [
+    "coord_greedy"
+  ],
+  "coordination_modes": {
+    "coord_greedy": "token"
+  },
+  "benchmark_flow_greedy_r1": {
+    "dense": 0.9868316831683168,
+    "hierarchical": 0.9583291662499582,
+    "hub": 0.9778064806480646,
+    "reserved": 0.9582624929159582
+  },
+  "benchmark_random_r1": {
+    "dense": 0.9696435643564356,
+    "hierarchical": 0.9272260559389272,
+    "hub": 0.9231845184518452,
+    "reserved": 0.9138780544721138
+  },
+  "r_star_from_M0": 2,
+  "elapsed_seconds": 793.92,
+  "agent_strategy": "coord_greedy",
+  "coordination_mode": "token"
+}

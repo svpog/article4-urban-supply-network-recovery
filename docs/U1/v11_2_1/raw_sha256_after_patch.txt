@@ -1,0 +1,6 @@
+=== AFTER-PATCH raw+trajectories SHA-256 (must match BEFORE) ===
+34184f05c4b52ec73d627a1545ec77e6620c1c4cc83de5c15d4578b8831b0aae  U1_correction_v11_2/aggregated/raw_results.csv
+a8e2dea116404ecc904e26c780c6761f1137cbfe0cd2e7d6c28c798d1669fdd0  U1_correction_v11_2/aggregated/Q_curves.parquet
+8a802d9d80109580016768eb3aa3adfb205cb75b0f8d555831fc2e3a6b896d54  U1_correction_v11_2/aggregated/Q_curves.csv.gz
+e37f75f98d648c44ad7c0d09bd6cdd33d3b2f3719e8ccfff5e0a2bf9320f1123  /sessions/rcw-0132ezjjiha7uq1jy6qawsqs/U1_corr_scratch/Q_trajectories_N80.jsonl
+c343fd2a5f45a550ffad29b2d7de97fa2d238e7cea8d7e2b1f475f73cb5b2c0b  /sessions/rcw-0132ezjjiha7uq1jy6qawsqs/U1_corr_scratch/Q_trajectories_N160.jsonl

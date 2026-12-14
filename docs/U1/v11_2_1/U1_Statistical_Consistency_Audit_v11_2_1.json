@@ -1,0 +1,203 @@
+{
+  "audit_version": "U1_v11_2_1_statistical_consistency_audit",
+  "audit_date_utc": "2026-12-13",
+  "parent_package": "Article4_U1_Corrected_Results_v11_2.zip",
+  "parent_scenario_audit_pass": "15/15 (see U1_Scenario_Identity_Audit_v11_2.json carried forward)",
+  "patch_scope": "Statistical and documentation patch; no simulations re-run; raw and trajectories unchanged",
+  "critical_issue_sign_fixed": {
+    "description": "Interpretation of lower-tail CVaR_0.10(rho) corrected: HIGHER J = BETTER tail resilience (not worse). Delta_4=J(G3)-J(L3)>0 means G3 is BETTER than L3 (not worse).",
+    "retracted_claims_from_v11_2": [
+      "L3 best-in-tail",
+      "Lower CVaR of resilience means better outcome",
+      "L3 superior to G3 and C3-greedy at T=100"
+    ],
+    "correct_conclusion": "L3 is INFERIOR to G3 and C3-greedy at the same K=3, but SUPERIOR to C1 (K=1). Negative Gamma at N=160 means REDUCTION of the advantage of G3 or C3-greedy over L3 under spatial regime.",
+    "numerical_values_unchanged": "No sign flipping of raw CVaR or contrast values; only the textual interpretation was wrong in v11.2 report."
+  },
+  "bootstrap_procedure_restored": {
+    "description": "v11.2 used SHA-based seeds different from primary U1 Protocol v1.1 cell_seed. v11.2.1 uses primary cell_seed (src/analysis/u1_analysis.py).",
+    "primary_seed_fn": "cell_seed(cell_key, name, suffix='bootstrap_v1_1') = int.from_bytes(sha256(f'{cell_key}|{name}|{suffix}').digest()[:4], 'big')",
+    "primary_resample": "_stratified_resample_indices iterates np.unique(subtypes) alphabetically (arterial, cluster, district) and samples len(mask) with replacement per stratum",
+    "contrast_name_in_seed": "Gamma_4, Gamma_5, Gamma_overall, S_<config>, Omega_<name>_N<N>",
+    "B": 2000,
+    "strata": "67/67/66"
+  },
+  "primary_Gamma_T100": {
+    "Gamma_4_N80": {
+      "point": 0.00071819682,
+      "ci95": [
+        -0.000349615319,
+        0.00167081887
+      ],
+      "significant_two_sided": false
+    },
+    "Gamma_5_N80": {
+      "point": 0.00102760276,
+      "ci95": [
+        -4.3269952e-05,
+        0.00199712159
+      ],
+      "significant_two_sided": false,
+      "note": "CI straddles zero; NOT significant at 95% two-sided (v11.2 incorrectly reported as significant due to different SHA-based seed)"
+    },
+    "Gamma_4_N160": {
+      "point": -0.00276695999,
+      "ci95": [
+        -0.00436412753,
+        -0.00107442463
+      ],
+      "significant_two_sided": true
+    },
+    "Gamma_5_N160": {
+      "point": -0.00276182071,
+      "ci95": [
+        -0.0040432431,
+        -0.00150807502
+      ],
+      "significant_two_sided": true
+    }
+  },
+  "G3_L3_control_reproduction_v11_1": {
+    "description": "For unchanged G3/L3 pair, Gamma_4 point AND CI must reproduce v11.1 baseline exactly (not just point).",
+    "N80_T100": {
+      "baseline_v11_1": {
+        "point": 0.000718,
+        "ci95_lo": -0.00035,
+        "ci95_hi": 0.001671
+      },
+      "v11_2_1_reproduced": {
+        "point": 0.00071819682,
+        "ci95_lo": -0.000349615319,
+        "ci95_hi": 0.00167081887
+      },
+      "abs_diff_point": 1.9682000000002635e-07,
+      "abs_diff_ci_lo": 3.846810000000182e-07,
+      "abs_diff_ci_hi": 1.811300000000536e-07,
+      "status": "PASS (all diffs ≤ 5e-7; difference is CSV round-off at %.9g)"
+    },
+    "N160_T100": {
+      "baseline_v11_1": {
+        "point": -0.002767,
+        "ci95_lo": -0.004364,
+        "ci95_hi": -0.001074
+      },
+      "v11_2_1_reproduced": {
+        "point": -0.00276695999,
+        "ci95_lo": -0.00436412753,
+        "ci95_hi": -0.00107442463
+      },
+      "abs_diff_point": 4.000999999972249e-08,
+      "abs_diff_ci_lo": 1.2753000000042397e-07,
+      "abs_diff_ci_hi": 4.246299999998218e-07,
+      "status": "PASS"
+    }
+  },
+  "v11_2_bootstrap_sensitivity": {
+    "description": "v11.2 SHA-based bootstrap CIs retained as sensitivity control (not replacing primary)",
+    "example_Gamma_5_N80_T100": {
+      "v11_2_primary_seed_ci95": [
+        -4.3269952e-05,
+        0.00199712159
+      ],
+      "v11_2_SHA_based_ci95": [
+        2.1e-05,
+        0.001975
+      ],
+      "verdict_change": "v11.2 claimed significant; v11.2.1 primary bootstrap gives CI crossing zero (not significant)"
+    }
+  },
+  "identity_checks": {
+    "Gamma_4 = S_G3 - S_L3": {
+      "max_abs_diff_across_8_cells": 1e-10,
+      "note": "Exact identity in-memory; apparent 1e-10 difference is CSV %.9g round-off"
+    },
+    "Gamma_5 = S_C3-greedy - S_L3": {
+      "max_abs_diff_across_8_cells": 1e-10,
+      "note": "Same as above"
+    },
+    "Gamma_overall = S_L3 - S_C1": {
+      "max_abs_diff_across_8_cells": 1e-10,
+      "note": "Same as above"
+    },
+    "bootstrap_CIs_identity_not_guaranteed": "Point-estimate identity holds; bootstrap CIs differ between separately-seeded resamples (S_A vs Gamma seeds are different per cell_seed convention)"
+  },
+  "sensitivity_actually_executed": {
+    "exact_fractional_ES_Rockafellar_Uryasev": {
+      "table": "U1_Gamma_ES_sensitivity_v11_2_1.csv",
+      "note": "Computed via es_variant_b. For alpha*n=20 exact integer the dual formula reduces to arithmetic mean of 20 lowest values; bit-identical to cvar_conditional"
+    },
+    "FAIR_conditional": {
+      "table": "U1_FAIR_conditional_delta_v11_2_1.csv",
+      "note": "Restricted to fair_conditional_valid=True. ALL 3200 rows satisfy this condition in U1; bit-identical to primary"
+    },
+    "pessimistic": {
+      "status": "not_executed_as_separate_output",
+      "note": "No exclusions exist in U1 (all valid=True, all fair_conditional_valid=True). Pessimistic accounting with excluded-worst-case substitution has zero effect; primary table itself is the pessimistic estimate for this dataset"
+    },
+    "post_shock_rescaling": {
+      "status": "not_applied",
+      "note": "Not primary; L_T = (T+1)(1-rho_T) is already available as per-row metric"
+    },
+    "boundary_centered_p_proxy_Holm": {
+      "status": "not_executed_as_separate_output",
+      "note": "Per protocol: sensitivity only, not primary inference. Primary inference remains 95% two-sided percentile paired stratified bootstrap CI"
+    }
+  },
+  "documentation_fixes_11_items": {
+    "1_872_vs_1600": "FIXED. v11.2 report statement '0 hash mismatches у 872 злитих рядках' corrected: the merge audit covered ALL 1600 corrective rows (872 was intermediate stage count at 2026-12-08 13:56; final was 1600 corrective + 1600 preserved = 3200). See U1_Corrected_Production_Report_v11_2_1_UA.md §4.",
+    "2_400_vs_800": "FIXED. 400 unique base graphs (per (N, pair_id)); 800 graph-damage pairs (per (N, pair_id, regime)). Previously conflated.",
+    "3_Delta_5_count_at_T100": "FIXED. At T=100: 4 Delta_5 cells (N×regime); combined with 4 Delta_4 cells = 8 total. Previously ambiguous phrasing.",
+    "4_bit_identity_only_from_6_decimal_match": "FIXED. v11.2 report said 'бітово тотожні v11.1 бейзлайну'. Now stated as: 'exact reproduction at CSV-precision (%.9g); differences ≤ 5×10⁻⁷ attributable to CSV round-off between %.9g and 10⁻⁶ reported baseline values'",
+    "5_graph_fingerprint_coverage": "FIXED. Noted: graph_fingerprint (network_hash, disruption_hash) covers topology+damage identity. Node coordinates and edge types are NOT included in the current fingerprint implementation; equality across archs is INFERRED from code analysis and seed derivation but not independently verified by per-attribute comparison.",
+    "6_no_claim_of_independent_verification_of_coords_etc": "FIXED. Removed implicit claims that coords/edge-types were independently verified; see fix 5.",
+    "7_tau_95_censoring_NaN_not_minus_1": "FIXED. Per actual code: non-recovered scenarios set tau_95=NaN and non_recovered_95=True. There are ZERO censored cases in the current U1 dataset (all tau_95 in [0, 29]; all non_recovered_95=False). My earlier recomputation used -1 as sentinel; this was only in validation code, not persisted data. Report now describes convention accurately.",
+    "8_tau_95_L_T_medians_C1_vs_v11_1_differ": "FIXED. Documented that C1/160/D_spatial tau_95_med = 6 (v11.2.1) vs 5 (v11.1 correction note §1.1), AND L_T_med C1/160/D_spatial = 1.000 (v11.2.1) vs 0.917 (v11.1). Several other C1/C3-greedy medians also differ at the 10^-2 level. v11.1 correction note values were tau_95/L_T computed from the WRONG primary C1 data — those are now superseded.",
+    "9_all_3200_valid_fair_conditional_valid": "CONFIRMED. All 3200 rows have valid=True AND fair_conditional_valid=True. Explicit statement in report.",
+    "10_heavy_scenarios_production_vs_tests": "FIXED. Clear distinction: PRODUCTION has 0 Q1=0 scenarios and 0 Q1<0.5 scenarios (across all 3200 rows in both regimes). Heavy-scenario algorithmic behavior is verified only by unit tests tests/test_u1_pipeline.py::test_heavy_scenario_defined_rho.",
+    "11_sensitivity_actually_executed": "FIXED. See 'sensitivity_actually_executed' section above."
+  },
+  "G3_L3_trajectory_limitation_restated": {
+    "final_base_rows": 3200,
+    "trajectories_available": 1600,
+    "trajectories_for_configs": [
+      "C1",
+      "C3-greedy"
+    ],
+    "trajectories_NOT_available_for": [
+      "G3",
+      "L3"
+    ],
+    "statistical_analysis_uses": "per-run metrics from CSV (rho, rho_T5/10/20, tau_95, L_T, Q_final, Q1, non_recovered_95); no trajectory-based quantities enter the primary bootstrap",
+    "integral_reconstruction_done_for": [
+      "C1",
+      "C3-greedy"
+    ],
+    "explicit_disclaimer": "No claim of 3200 trajectories; no G3/L3 re-run; no synthetic trajectory substitution"
+  },
+  "raw_data_unchanged_SHA_check": {
+    "raw_combined_v11_2_SHA": "34184f05c4b52ec73d627a1545ec77e6620c1c4cc83de5c15d4578b8831b0aae",
+    "raw_combined_v11_2_1_SHA (same file)": "34184f05c4b52ec73d627a1545ec77e6620c1c4cc83de5c15d4578b8831b0aae",
+    "Q_curves_parquet_v11_2_SHA": "a8e2dea116404ecc904e26c780c6761f1137cbfe0cd2e7d6c28c798d1669fdd0",
+    "Q_curves_csv_gz_v11_2_SHA": "8a802d9d80109580016768eb3aa3adfb205cb75b0f8d555831fc2e3a6b896d54",
+    "status": "Raw data and trajectory files from v11.2 are NOT touched by v11.2.1 patch. SHAs preserved. v11.2.1 only adds statistical re-analysis and documentation corrections."
+  },
+  "L_T_metric_disambiguation": {
+    "L_T_definition": "L_T = (T+1)*(1 - rho_T); unit: aggregate functionality loss across (T+1) observations",
+    "upper_tail_cumulative_loss_contrast": "U(L3) - U(A) = (T+1)*[J(A) - J(L3)]; sign order is J(A)-J(L3), NOT J(L3)-J(A); hence (T+1)*Gamma gives the cumulative-loss-difference contrast with order preserved",
+    "post_shock_rescaling_distinct": "(T+1)/T rescaling is a different operation applied to mean-resilience contrasts; NOT applied here"
+  },
+  "v11_2_1_aggregated_table_hashes": {
+    "U1_Gamma_contrasts_v11_2_1.csv": "ec2207a5e0b5198662c7b7ad4d640f67a05b43b42a056545d87d3acb50be30fa",
+    "U1_Delta_per_regime_v11_2_1.csv": "8b7c812a39fde3dbde20afaa8d64640c65de54260542f3e6b469a4405a034f71",
+    "U1_S_per_arch_v11_2_1.csv": "f1c62bc746c83077225d9466b27cade196f8dd1709a652c8cfa3f518f4052a2e",
+    "U1_Gamma_overall_v11_2_1.csv": "a5ffd6e1047c2931d0650297814753cd6b7c994bd341f51f07e5d0ba0e94ba84",
+    "U1_Omega_cross_cell_v11_2_1.csv": "380f91950c40ec5ee205aa56f08fcfc47d83c17c23a38709ad05ed20cdf1b516",
+    "U1_uppertail_cumloss_Gamma_v11_2_1.csv": "8aaf07772a8dde25c2ad046a454ec3112396e109b86ecb2eb4a30cb04d14b26f",
+    "U1_descriptive_statistics_v11_2_1.csv": "3b70ef07203fcc10ea4c3e2bc5a14ad54373dea2596039d56b0b288d0d0aee96",
+    "U1_Gamma_ES_sensitivity_v11_2_1.csv": "66ed57d634564e58810c1aaf7bdfee35b44177300ef27114dc730c76ed1b9442",
+    "U1_FAIR_conditional_delta_v11_2_1.csv": "3674cf81fae78544486c93a8dcb018476071b3d110891f90bbb991b7c5538e97",
+    "U1_heavy_scenarios_v11_2_1.csv": "eb4544a924d7a70c314882dc6d5948bff2c382e0d45a8c7a82c27ea5ac3c2517",
+    "U1_spatial_diagnostics_v11_2_1.csv": "33b9066a1da7d098a497ea837596a5c6904133449d1af3847b0af89a30c3c405",
+    "bootstrap_indices_v11_2_1.npz": "075ac558289483756cf39c0e1932573803c4ff27340d19ef29ee7c8ef918c9fb"
+  }
+}

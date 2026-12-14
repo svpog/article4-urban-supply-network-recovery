@@ -1,0 +1,36 @@
+=== I1: INFORMATION VALUE (paired r=2 vs r=inf) ===
+coord_greedy, token, K=3
+
+--- SANITY ---
+r=2 vs M2 K=3: PASS
+IV >= 0 (r=inf >= r=2): PASS
+pairing structure (2 rows/pair): PASS
+
+--- INFORMATION VALUE ---
+topology       rho_r2   rho_inf  IV       cliff_d
+hierarchical  0.9811   0.9809   -0.0003   -0.09
+dense         0.9929   0.9930   +0.0001   +0.00
+hub           0.9873   0.9871   -0.0002   -0.12
+reserved      0.9804   0.9804   -0.0000   +0.01
+
+--- IV vs CV(token from M3) ---
+topology       IV(I1)   CV(M3)   IV<CV?
+hierarchical  -0.0003   0.0251   yes
+dense         +0.0001   0.0080   yes
+hub           -0.0002   0.0089   yes
+reserved      -0.0000   0.0274   yes
+
+--- HI1 STATUS ---
+HI1 (IV < CV): CONFIRMED
+
+--- ВИСНОВОК ДЛЯ СТАТТІ ---
+Координація token має значно більшу практичну цінність, ніж перехід від r=2 до повної видимості. IV близька до нуля для всіх топологій; це підтримує visibility invariance у multi-agent режимі.
+
+--- WILCOXON ---
+    topology  n_pairs  wilcoxon_statistic    p_value  significant_0.05
+hierarchical      188               919.5   0.121052             False
+       dense      200                 296   0.559446             False
+         hub      200              1112.5 0.00976485              True
+    reserved      192              1215.5   0.580154             False
+
+ПРОГОНИ: 1600 (800 пар); N_valid=1560

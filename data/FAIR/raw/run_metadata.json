@@ -1,0 +1,82 @@
+{
+  "article": 4,
+  "series_id": "FAIR",
+  "description": "Fairness/decentralization cost: C1 vs C3-static vs C3-greedy vs L1 vs G3 vs L3 (paired)",
+  "protocol_version": "1.1",
+  "protocol_file": "docs/FAIR_Protocol_v1_1.md",
+  "depends_on": [
+    "M0",
+    "M1",
+    "M2",
+    "M3",
+    "I1",
+    "M4",
+    "M4ext",
+    "M5ceiling"
+  ],
+  "paired_design": true,
+  "timestamp_utc": "2026-12-06T23:01:00Z",
+  "git_commit_hash": "ab17afbb5a2d069d2b76817becdd52ad92eb4f68",
+  "python_version": "3.10.12",
+  "cells": [
+    {
+      "topology": "hierarchical",
+      "N": 30
+    },
+    {
+      "topology": "hierarchical",
+      "N": 50
+    },
+    {
+      "topology": "hierarchical",
+      "N": 80
+    },
+    {
+      "topology": "hierarchical",
+      "N": 120
+    },
+    {
+      "topology": "hierarchical",
+      "N": 160
+    },
+    {
+      "topology": "hierarchical",
+      "N": 200
+    },
+    {
+      "topology": "dense",
+      "N": 30
+    },
+    {
+      "topology": "dense",
+      "N": 50
+    },
+    {
+      "topology": "dense",
+      "N": 80
+    },
+    {
+      "topology": "dense",
+      "N": 120
+    }
+  ],
+  "architectures": [
+    "C1",
+    "C3-static",
+    "C3-greedy",
+    "L1",
+    "G3",
+    "L3"
+  ],
+  "M_per_cell": 200,
+  "T": 100,
+  "alpha_cvar": 0.1,
+  "bootstrap_B": 2000,
+  "random_seed_base": 10000,
+  "p_v": 0.2,
+  "pessimistic_cvar_default": "1_over_T_plus_1",
+  "pessimistic_cvar_extreme": 0.0,
+  "n_rows_total": 12000,
+  "n_rows_valid": 11712,
+  "elapsed_seconds": 134.14
+}

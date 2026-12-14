@@ -1,0 +1,5 @@
+topology,n_pairs,wilcoxon_statistic,p_value,significant_0.05
+hierarchical,188,919.5,0.1210523213537387,False
+dense,200,296.0,0.5594463234549405,False
+hub,200,1112.5,0.009764849381255514,True
+reserved,192,1215.5,0.5801544424472027,False

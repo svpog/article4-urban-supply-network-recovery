@@ -1,0 +1,5 @@
+contrast,topology,n_cells,spearman_r,p_value_scipy_asymptotic,p_value_permutation_two_sided
+Delta_4,hierarchical,6,1.0,0.0,0.002777777777777778
+Delta_4,dense,4,1.0,0.0,0.08333333333333333
+Delta_5,hierarchical,6,0.942857142857143,0.004804664723032055,0.016666666666666666
+Delta_5,dense,4,0.19999999999999998,0.8,0.9166666666666666

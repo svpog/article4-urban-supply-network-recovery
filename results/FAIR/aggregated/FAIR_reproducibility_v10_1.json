@@ -1,0 +1,158 @@
+{
+  "series": "FAIR",
+  "protocol_version": "v1.2",
+  "patch_version": "v4.10.1 (corrections)",
+  "run_id": "20261206",
+  "report_date_utc": "2026-12-07T09:29:48.250013+00:00",
+  "git_commit": "efe880c40a38a21e798362545d8738b4c7e725c7",
+  "git_branch": "article4/fair",
+  "protocol_commit": "ab17afb",
+  "code_artifact_commit_for_corrections": "to_be_added_after_commit",
+  "config": {
+    "path": "config/series_FAIR.yaml",
+    "sha256": "a75d11ee62bc6013557a7b285f05e53a308f85f75ac0022f3e84c790f019e7f5"
+  },
+  "source_file_hashes": {
+    "src/analysis/fair_analysis.py": "91daa219c872564530604d78a941d311438b7da7c613f0996004ca3f09d002a5",
+    "src/experiments/fair_runner.py": "ea6d2a12c7b6e0f89dcd8fade70a1ff9a46cf8027059803e911f2caba3fc1f54",
+    "config/series_FAIR.yaml": "a75d11ee62bc6013557a7b285f05e53a308f85f75ac0022f3e84c790f019e7f5",
+    "config/base_config.yaml": "446fbc69c627eec065f4c41369f1bcf6c613a922e50bdc3f701521e827b1f9f4",
+    "scripts/fair_production_chunked.py": "4b95d690d6f99ca5e45585b262418df75a2fe77e1dcc6552191c167e1ffd9d5c",
+    "scripts/analysis_corrections/fair_v10_1_recompute.py": "ae35f5a81abafeed6fa346cf8dd94bfe91482f7b09e82317c7e19c780e1d527f",
+    "scripts/analysis_corrections/fair_v10_1_figures.py": "2a93b36595ca142ef3618b2a9040a91a7fe7d2def202201a9e10c96e4df51a07"
+  },
+  "python": {
+    "version": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+    "platform": "Linux-6.8.0-149-generic-aarch64-with-glibc2.35"
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.9",
+    "networkx": "3.4.2",
+    "yaml": "6.0.4"
+  },
+  "sampling": {
+    "M_per_cell": 200,
+    "cells": 10,
+    "architectures": 6,
+    "total_runs": 12000,
+    "disruption_horizon_T": 100,
+    "seed_scheme": "per-contrast SHA-256 of cell_key+contrast_name (via src.analysis.fair_analysis.cell_seed)"
+  },
+  "statistics_primary_v1_2": {
+    "bootstrap_B": 2000,
+    "bootstrap_scheme": "paired, shared pair indices across both arms (identical index sequence for cvar_a and cvar_b bootstraps)",
+    "primary_metric": "rho_CVaR_0.10_conditional",
+    "ci_type": "percentile paired-bootstrap, 2.5-97.5 percentiles",
+    "p_proxy_convention_v1_2": "tail probability of bootstrap distribution vs null boundary (may return 0 for strong effects — reported as exact numerical zero in primary CSV; see FAIR_calibrated_pproxy.csv for 1/(B+1) convention)",
+    "alpha": 0.05,
+    "correction": "Holm step-down within each cell (7 members)",
+    "global_rule": "Intersection-Union Test (IUT) across 10 cells for H5; strict upper_95 < margin (per v1.2); verdict unchanged under strict or non-strict interpretation for this run"
+  },
+  "statistics_supplementary_v10_1": {
+    "calibrated_p_proxy": "1/(B+1) convention with null centered at boundary (superiority: 0; NI_upper: +margin; NI_lower: -margin; TOST: max of two one-sided)",
+    "spearman_scaling_p_value": "exact permutation two-sided (6! and 4! permutations for hier and dense respectively) in addition to scipy asymptotic",
+    "calibration_note": "coincidence of Holm-adjusted and unadjusted verdicts does NOT by itself prove FWER control; serves only as consistency check"
+  },
+  "contrast_definitions_confirmed_from_csv": {
+    "Delta_1": "C3-static - C1",
+    "Delta_2": "C3-greedy - C3-static",
+    "Delta_3": "G3 - C3-static",
+    "Delta_4": "G3 - L3",
+    "Delta_5": "C3-greedy - L3",
+    "Delta_6": "L3 - C1",
+    "Delta_7": "L3 - L1"
+  },
+  "artifacts": {
+    "raw": "results/raw/article4/FAIR/raw_results.csv",
+    "primary_v1_2_aggregated": [
+      "results/aggregated/article4/FAIR_descriptive_statistics.csv",
+      "results/aggregated/article4/FAIR_contrasts.csv",
+      "results/aggregated/article4/FAIR_early_resilience.csv",
+      "results/aggregated/article4/FAIR_global_H5_IUT.json"
+    ],
+    "supplementary_v10_1_aggregated": [
+      "results/aggregated/article4/FAIR_early_cvar_contrasts.csv",
+      "results/aggregated/article4/FAIR_architecture_decomposition.csv",
+      "results/aggregated/article4/FAIR_eta_retained_gain.csv",
+      "results/aggregated/article4/FAIR_post_disruption_contrasts.csv",
+      "results/aggregated/article4/FAIR_scaling_spearman_recomputed.csv",
+      "results/aggregated/article4/FAIR_calibrated_pproxy.csv",
+      "results/aggregated/article4/FAIR_global_H5_IUT_strict.json"
+    ],
+    "figures_v10_1": [
+      "results/figures/article4/FAIR_fig1_cvar_per_cell_v10_1_uk.png",
+      "results/figures/article4/FAIR_fig1_cvar_per_cell_v10_1_uk.pdf",
+      "results/figures/article4/FAIR_fig1_cvar_per_cell_v10_1_en.png",
+      "results/figures/article4/FAIR_fig1_cvar_per_cell_v10_1_en.pdf",
+      "results/figures/article4/FAIR_fig2_delta5_forest_v10_1_uk.png",
+      "results/figures/article4/FAIR_fig2_delta5_forest_v10_1_uk.pdf",
+      "results/figures/article4/FAIR_fig2_delta5_forest_v10_1_en.png",
+      "results/figures/article4/FAIR_fig2_delta5_forest_v10_1_en.pdf",
+      "results/figures/article4/FAIR_fig3_early_resilience_v10_1_uk.png",
+      "results/figures/article4/FAIR_fig3_early_resilience_v10_1_uk.pdf",
+      "results/figures/article4/FAIR_fig3_early_resilience_v10_1_en.png",
+      "results/figures/article4/FAIR_fig3_early_resilience_v10_1_en.pdf",
+      "results/figures/article4/FAIR_fig4_scaling_v10_1_uk.png",
+      "results/figures/article4/FAIR_fig4_scaling_v10_1_uk.pdf",
+      "results/figures/article4/FAIR_fig4_scaling_v10_1_en.png",
+      "results/figures/article4/FAIR_fig4_scaling_v10_1_en.pdf",
+      "results/figures/article4/FAIR_fig5_tau_LT_v10_1_uk.png",
+      "results/figures/article4/FAIR_fig5_tau_LT_v10_1_uk.pdf",
+      "results/figures/article4/FAIR_fig5_tau_LT_v10_1_en.png",
+      "results/figures/article4/FAIR_fig5_tau_LT_v10_1_en.pdf",
+      "results/figures/article4/FAIR_fig6_decomposition_v10_1_uk.png",
+      "results/figures/article4/FAIR_fig6_decomposition_v10_1_uk.pdf",
+      "results/figures/article4/FAIR_fig6_decomposition_v10_1_en.png",
+      "results/figures/article4/FAIR_fig6_decomposition_v10_1_en.pdf",
+      "results/figures/article4/FAIR_fig7_early_cvar_scaling_v10_1_uk.png",
+      "results/figures/article4/FAIR_fig7_early_cvar_scaling_v10_1_uk.pdf",
+      "results/figures/article4/FAIR_fig7_early_cvar_scaling_v10_1_en.png",
+      "results/figures/article4/FAIR_fig7_early_cvar_scaling_v10_1_en.pdf"
+    ],
+    "patch": "docs/Math_Spec_Article_4_Patch_v4_10_1.md",
+    "changelog": "docs/FAIR_v10_1_changelog.md"
+  },
+  "verdicts_summary_corrected": {
+    "Delta_1_superiority_C3static_minus_C1": "10/10 confirmed",
+    "Delta_2_NI_lower_0.002_C3greedy_minus_C3static": "10/10 confirmed",
+    "Delta_3_TOST_0.002_G3_minus_C3static": "9/10 confirmed (fails hier N=30 with Δ_obs=-0.00149, CI=[-0.00258,-0.00055], a composite contrast reflecting tie-break AND decision-locus differences)",
+    "Delta_4_TOST_0.002_G3_minus_L3": "7/10 confirmed (fails hier N=30, 160, 200)",
+    "Delta_5_NI_upper_0.003_C3greedy_minus_L3": "8/10 confirmed per-cell; global IUT = insufficient evidence for NI (hier N=160, 200 with 95% upper CI exceeding 0.003)",
+    "Delta_6_superiority_L3_minus_C1": "10/10 confirmed",
+    "Delta_7_superiority_L3_minus_L1": "10/10 confirmed",
+    "total_passed_unadjusted": 64,
+    "total_passed_holm": 64,
+    "total_failed_unadjusted": 6,
+    "total_failed_holm": 6
+  },
+  "blocked_at_report_time": [
+    "U1 series (urban-logistics)",
+    "New RL training",
+    "Public GitHub/Zenodo release",
+    "Article rewrite"
+  ],
+  "corrections_from_v10_0_to_v10_1": {
+    "critical_fig3_bug": "Figure 3 previously used rho_T{5,10,20}_med (medians) but axis labeled CVaR. Corrected to use rho_T{5,10,20}_cvar010 columns.",
+    "h6_h7_definitions": "Delta_6 and Delta_7 textual definitions in report and Patch v4.10 were wrong; actual CSV computations were correct (Delta_6 = L3 - C1; Delta_7 = L3 - L1).",
+    "pass_fail_counts": "Report said 54/16 passed/failed — actual is 64/6 for both unadjusted and Holm-adjusted.",
+    "delta3_hier_N30": "Report said Delta_obs = +0.000127; actual = -0.001485 with CI [-0.002579, -0.000547].",
+    "margin_pp": "'3 pp' corrected to '0.3 pp' (margin 0.003).",
+    "pessimistic_floor": "1/T corrected to 1/(T+1) since Q(0)=1.",
+    "bootstrap_B": "v10_0 metadata said B=10000; actual protocol and implementation use B=2000. Corrected.",
+    "zero_p_proxy": "Primary csv p_proxy values of 0.0 retained as-is (tail-prob definition), but FAIR_calibrated_pproxy.csv uses 1/(B+1) convention.",
+    "post_disruption": "Report compared median diff (0.00139) with CVaR Δ₅ (0.00373) — that was apples-to-oranges. Corrected using Δ_post = ((T+1)/T)·Δ_code = 0.003769 with CI from paired bootstrap on rho_post_disruption.",
+    "i1_description": "I1 series visibility comparison is at K=1, not K=3 — original text said K=1 which was correct but context was ambiguous; corrected.",
+    "m_series_description": "Report said M1-M5 use Q-learning/SARSA; corrected to reflect actual methods (visibility, K, coordination, scaling, PPO).",
+    "coordination_overhead": "Removed interpretation of negative information contrast as coordination overhead since communication costs are not modeled.",
+    "recovery_100pct_scope": "Clarified that 100% recovery to 0.95 threshold applies to VALID scenarios only (excludes supply-or-demand-destroyed cases).",
+    "h2_wording": "'Virtual update not harmful' kept as NI only; removed any implication of guaranteed improvement.",
+    "economic_wording": "Removed quantitative economic phrasings without cost model.",
+    "waterfall_decomp": "Added architecture decomposition table (parallel repair, virtual update, composite implementation, information restriction, overall gain, equal-capacity cost).",
+    "retained_gain_ratio": "Added eta = (J(L3)-J(C1))/(J(C3-greedy)-J(C1)) as descriptive only, NOT as preregistered hypothesis.",
+    "spearman_scaling": "Added exact permutation p-values alongside scipy asymptotic; removed 'strictly monotonic' assertion.",
+    "iut_strict": "Confirmed strict upper_95 < margin interpretation per v1.2 §3; verdict unchanged for this run."
+  }
+}

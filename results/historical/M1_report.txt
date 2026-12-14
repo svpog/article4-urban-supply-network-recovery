@@ -1,0 +1,102 @@
+========================================================================
+M1 RE-ANALYSIS: PARALLELISM / COORDINATION DECOMPOSITION (Patch v4.3)
+========================================================================
+K=3, r=2, N=50, p_v=0.20, T=100, M=200, mu=1
+Стратегії: random_agent | local_greedy | local_centrality | coord_greedy
+
+--- NEW SANITY CHECKS ---
+       check                                         condition  passed  min_margin
+  throughput          random_agent(K3) > random_R1(K1) + 0.010    True     0.00565
+coordination             coord_greedy > random_agent at same K    True     0.00761
+   isolation coord_greedy > local_greedy independent at same K    True     0.00800
+
+--- DESCRIPTIVE STATISTICS ---
+    topology   agent_strategy  n_valid  n_invalid  rho_CVaR_0.10  rho_CVaR_ci_low  rho_CVaR_ci_high  rho_med  R_rb_med
+       dense     random_agent      200          0         0.9853           0.9836            0.9874   0.9950    0.8000
+       dense     local_greedy      200          0         0.9849           0.9820            0.9876   0.9954    0.8000
+       dense local_centrality      200          0         0.9730           0.9690            0.9764   0.9921    0.8000
+       dense     coord_greedy      200          0         0.9929           0.9918            0.9940   0.9974    0.8000
+hierarchical     random_agent      193          7         0.9672           0.9644            0.9705   0.9853    0.4242
+hierarchical     local_greedy      193          7         0.9554           0.9514            0.9600   0.9784    0.4242
+hierarchical local_centrality      193          7         0.9482           0.9441            0.9526   0.9769    0.4242
+hierarchical     coord_greedy      193          7         0.9820           0.9809            0.9835   0.9901    0.4242
+         hub     random_agent      200          0         0.9673           0.9628            0.9721   0.9931    0.7000
+         hub     local_greedy      200          0         0.9778           0.9742            0.9813   0.9931    0.7000
+         hub local_centrality      200          0         0.9710           0.9664            0.9755   0.9911    0.7000
+         hub     coord_greedy      200          0         0.9874           0.9863            0.9887   0.9961    0.7000
+    reserved     random_agent      189         11         0.9673           0.9627            0.9717   0.9865    0.4545
+    reserved     local_greedy      189         11         0.9568           0.9521            0.9610   0.9787    0.4545
+    reserved local_centrality      189         11         0.9502           0.9441            0.9554   0.9778    0.4545
+    reserved     coord_greedy      189         11         0.9827           0.9813            0.9840   0.9907    0.4545
+
+--- НОВІ МЕТРИКИ: PARALLELISM vs COORDINATION DECOMPOSITION ---
+    topology     PV  CV_strat  PV_CV_ratio    BCG   TMAG
+hierarchical 0.0399    0.0149       2.6882 0.0237 0.0548
+       dense 0.0157    0.0076       2.0559 0.0061 0.0233
+         hub 0.0441    0.0201       2.1954 0.0096 0.0642
+    reserved 0.0534    0.0154       3.4702 0.0244 0.0688
+
+--- COORDINATION WASTE ---
+    topology  random_K3  local_greedy_K3      CW
+hierarchical     0.9672           0.9554  0.0117
+       dense     0.9853           0.9849  0.0004
+         hub     0.9673           0.9778 -0.0105
+    reserved     0.9673           0.9568  0.0105
+
+--- HYPOTHESIS STATUS ---
+    topology  CV_strat  cliffs_delta effect_size  p_adj_bonferroni HM1_status
+hierarchical   0.01486       0.45397      medium           0.00000  CONFIRMED
+       dense   0.00761       0.44272      medium           0.00000  CONFIRMED
+         hub   0.02010       0.39687      medium           0.00000  CONFIRMED
+    reserved   0.01539       0.42216      medium           0.00000  CONFIRMED
+HM1 overall: CONFIRMED
+HM1_new F4.5 (CW > 0 in hierarchical + reserved): CONFIRMED
+HM1_new2 F4.6 (BCG > 0 all topologies): CONFIRMED
+
+--- STRATEGY RANKING ---
+    topology        rank1  rank1_rho_CVaR        rank2  rank2_rho_CVaR            rank3  rank3_rho_CVaR            rank4  rank4_rho_CVaR
+hierarchical coord_greedy          0.9820 random_agent          0.9672     local_greedy          0.9554 local_centrality          0.9482
+       dense coord_greedy          0.9929 random_agent          0.9853     local_greedy          0.9849 local_centrality          0.9730
+         hub coord_greedy          0.9874 local_greedy          0.9778 local_centrality          0.9710     random_agent          0.9673
+    reserved coord_greedy          0.9827 random_agent          0.9673     local_greedy          0.9568 local_centrality          0.9502
+
+--- M1 vs M0 COMPARISON ---
+    topology  M1_coord_greedy  M0_flow_greedy_local_r2  delta_M1_minus_M0
+       dense           0.9929                   0.9867             0.0063
+hierarchical           0.9820                   0.9560             0.0260
+         hub           0.9874                   0.9795             0.0079
+    reserved           0.9827                   0.9531             0.0296
+
+--- PAIRWISE WILCOXON (Bonferroni corrected) ---
+    topology       strategy_A       strategy_B  n_pairs  median_delta_B_minus_A  wilcoxon_stat  p_value_greater  cliffs_delta effect_size  p_adj_bonferroni  significant
+hierarchical     random_agent     local_greedy      193                -0.00690      937.00000          1.00000      -0.38618      medium           1.00000        False
+hierarchical     random_agent local_centrality      193                -0.00840      390.00000          1.00000      -0.42739      medium           1.00000        False
+hierarchical     random_agent     coord_greedy      193                 0.00480    17766.00000          0.00000       0.45397      medium           0.00000         True
+hierarchical     local_greedy local_centrality      193                -0.00150        0.00000          1.00000      -0.07039  negligible           1.00000        False
+hierarchical     local_greedy     coord_greedy      193                 0.01170    18721.00000          0.00000       0.74040       large           0.00000         True
+hierarchical local_centrality     coord_greedy      193                 0.01320    18721.00000          0.00000       0.75038       large           0.00000         True
+       dense     random_agent     local_greedy      200                 0.00040     8018.00000          0.00572       0.07648  negligible           0.13718        False
+       dense     random_agent local_centrality      200                -0.00297     1425.50000          1.00000      -0.26138       small           1.00000        False
+       dense     random_agent     coord_greedy      200                 0.00238    14630.50000          0.00000       0.44272      medium           0.00000         True
+       dense     local_greedy local_centrality      200                -0.00337      234.00000          1.00000      -0.31300       small           1.00000        False
+       dense     local_greedy     coord_greedy      200                 0.00198    12880.00000          0.00000       0.33110      medium           0.00000         True
+       dense local_centrality     coord_greedy      200                 0.00535    16098.50000          0.00000       0.57410       large           0.00000         True
+         hub     random_agent     local_greedy      200                 0.00000    10462.00000          0.00000       0.08875  negligible           0.00002         True
+         hub     random_agent local_centrality      200                -0.00198     6515.50000          0.97692      -0.06885  negligible           1.00000        False
+         hub     random_agent     coord_greedy      200                 0.00301    15917.50000          0.00000       0.39687      medium           0.00000         True
+         hub     local_greedy local_centrality      200                -0.00198        5.00000          1.00000      -0.17225       small           1.00000        False
+         hub     local_greedy     coord_greedy      200                 0.00301    15931.00000          0.00000       0.32967       small           0.00000         True
+         hub local_centrality     coord_greedy      200                 0.00499    17205.00000          0.00000       0.46882      medium           0.00000         True
+    reserved     random_agent     local_greedy      189                -0.00780      435.50000          1.00000      -0.45161      medium           1.00000        False
+    reserved     random_agent local_centrality      189                -0.00870      133.50000          1.00000      -0.48492       large           1.00000        False
+    reserved     random_agent     coord_greedy      189                 0.00420    17001.50000          0.00000       0.42216      medium           0.00000         True
+    reserved     local_greedy local_centrality      189                -0.00090     1153.50000          1.00000      -0.06652  negligible           1.00000        False
+    reserved     local_greedy     coord_greedy      189                 0.01200    17955.00000          0.00000       0.79085       large           0.00000         True
+    reserved local_centrality     coord_greedy      189                 0.01290    17955.00000          0.00000       0.79897       large           0.00000         True
+
+--- BEST STRATEGY FOR M2/M3 ---
+Переможець: coord_greedy
+Обґрунтування: максимальна ρ_CVaR у всіх топологіях; token координація прибирає duplicate repair.
+
+--- RUN SUMMARY ---
+runs_total=3200, runs_valid=3128, valid_pct=97.75%

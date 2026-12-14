@@ -1,0 +1,56 @@
+=== M3: COORDINATION MECHANISM COMPARISON ===
+local_greedy base, K=3, r=2
+
+--- SANITY ---
+independent vs M1 local_greedy: PASS
+token vs M1 coord_greedy:       PASS
+ordering (all coord > indep):   PASS
+
+--- rho_CVaR(mode) ---
+coordination_mode  independent  token  auction  broadcast
+topology                                                 
+hierarchical            0.9572 0.9823   0.9819     0.9819
+dense                   0.9848 0.9927   0.9930     0.9930
+hub                     0.9789 0.9878   0.9880     0.9880
+reserved                0.9550 0.9823   0.9825     0.9825
+
+--- CV(mode) = mode - independent ---
+coordination_mode   token  auction  broadcast
+topology                                     
+hierarchical      +0.0251  +0.0248    +0.0248
+dense             +0.0080  +0.0082    +0.0082
+hub               +0.0089  +0.0091    +0.0091
+reserved          +0.0274  +0.0275    +0.0275
+
+--- MODE RANKING ---
+    topology   rank1     rank2     rank3       rank4
+       dense auction broadcast     token independent
+hierarchical   token   auction broadcast independent
+         hub auction broadcast     token independent
+    reserved auction broadcast     token independent
+
+--- HYPOTHESIS HM3 ---
+HM3 (auction|broadcast >= token > independent): NOT_CONFIRMED
+token > independent: True
+max(auction,broadcast) >= token: False
+
+--- COST-BENEFIT ---
+    topology coordination_mode       CV  communication_cost  CV_per_cost
+       dense           auction 0.008198           30.585000     0.000268
+       dense         broadcast 0.008198            9.000000     0.000911
+       dense             token 0.007960            3.000000     0.002653
+hierarchical           auction 0.024752           29.627027     0.000835
+hierarchical         broadcast 0.024752            9.000000     0.002750
+hierarchical             token 0.025103            3.000000     0.008368
+         hub           auction 0.009082           30.135000     0.000301
+         hub         broadcast 0.009082            9.000000     0.001009
+         hub             token 0.008874            3.000000     0.002958
+    reserved           auction 0.027530           30.326425     0.000908
+    reserved         broadcast 0.027530            9.000000     0.003059
+    reserved             token 0.027372            3.000000     0.009124
+Best average CV/cost: token
+Best raw rho_CVaR most often: auction
+
+--- BEST MODE FOR I1/M4 ---
+Recommended mode: token
+Rationale: token has near-identical CVaR to auction/broadcast with much lower communication cost.

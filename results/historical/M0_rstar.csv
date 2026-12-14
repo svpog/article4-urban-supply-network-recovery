@@ -1,0 +1,5 @@
+topology,denominator,valid_denominator,r_star,RIG_at_r_star,reached_finite,visibility_trap,partial_visibility_harmful,r0_gt_random_R1
+dense,0.01807920792079243,True,2,94.08543263964839,True,False,False,True
+hierarchical,0.02746941360802746,True,1,101.20720490546822,True,False,False,True
+hub,0.0571719171917191,True,1,86.4227463081331,True,False,False,True
+reserved,0.04180277676890509,True,1,90.35223209039157,True,False,False,True

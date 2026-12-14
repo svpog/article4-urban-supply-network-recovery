@@ -1,0 +1,87 @@
+{
+  "procedure": "Intersection-Union Test (IUT)",
+  "margin": 0.003,
+  "global_verdict": "not_confirmed_globally",
+  "per_cell": {
+    "dense_N30": {
+      "present": true,
+      "delta_obs": 0.0007590759075908338,
+      "upper_95pct": 0.0010726072607261106,
+      "margin": 0.003,
+      "verdict": "non_inferior",
+      "ni_confirmed": true
+    },
+    "dense_N50": {
+      "present": true,
+      "delta_obs": 0.0006435643564355331,
+      "upper_95pct": 0.0008415841584158479,
+      "margin": 0.003,
+      "verdict": "non_inferior",
+      "ni_confirmed": true
+    },
+    "dense_N80": {
+      "present": true,
+      "delta_obs": 0.0005074257425743411,
+      "upper_95pct": 0.0008910891089107864,
+      "margin": 0.003,
+      "verdict": "non_inferior",
+      "ni_confirmed": true
+    },
+    "dense_N120": {
+      "present": true,
+      "delta_obs": 0.001736798679867868,
+      "upper_95pct": 0.0022361798679867927,
+      "margin": 0.003,
+      "verdict": "non_inferior",
+      "ni_confirmed": true
+    },
+    "hierarchical_N30": {
+      "present": true,
+      "delta_obs": 0.00028660760812937447,
+      "upper_95pct": 0.0007034914017717275,
+      "margin": 0.003,
+      "verdict": "non_inferior",
+      "ni_confirmed": true
+    },
+    "hierarchical_N50": {
+      "present": true,
+      "delta_obs": 0.00037898526694768453,
+      "upper_95pct": 0.0006316421115797333,
+      "margin": 0.003,
+      "verdict": "non_inferior",
+      "ni_confirmed": true
+    },
+    "hierarchical_N80": {
+      "present": true,
+      "delta_obs": 0.0014282129967381207,
+      "upper_95pct": 0.002161619670738696,
+      "margin": 0.003,
+      "verdict": "non_inferior",
+      "ni_confirmed": true
+    },
+    "hierarchical_N120": {
+      "present": true,
+      "delta_obs": 0.0012709871757392577,
+      "upper_95pct": 0.0020466070997342987,
+      "margin": 0.003,
+      "verdict": "non_inferior",
+      "ni_confirmed": true
+    },
+    "hierarchical_N160": {
+      "present": true,
+      "delta_obs": 0.002979771661376418,
+      "upper_95pct": 0.004140414041404095,
+      "margin": 0.003,
+      "verdict": "possibly_inferior",
+      "ni_confirmed": false
+    },
+    "hierarchical_N200": {
+      "present": true,
+      "delta_obs": 0.0037315966677281542,
+      "upper_95pct": 0.00514978495725844,
+      "margin": 0.003,
+      "verdict": "possibly_inferior",
+      "ni_confirmed": false
+    }
+  }
+}

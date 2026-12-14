@@ -1,0 +1,88 @@
+{
+  "procedure": "Intersection-Union Test with STRICT upper_95 < margin (per v1.2)",
+  "margin": 0.003,
+  "strict_all_cells_pass": false,
+  "nonstrict_all_cells_pass": false,
+  "per_cell": [
+    {
+      "topology": "dense",
+      "N": 30,
+      "delta_obs": 0.0007590759075908338,
+      "ci_upper_95": 0.001122112211221052,
+      "strict_lt": true,
+      "nonstrict_le": true
+    },
+    {
+      "topology": "dense",
+      "N": 50,
+      "delta_obs": 0.0006435643564355331,
+      "ci_upper_95": 0.0008811881188116627,
+      "strict_lt": true,
+      "nonstrict_le": true
+    },
+    {
+      "topology": "dense",
+      "N": 80,
+      "delta_obs": 0.0005074257425743411,
+      "ci_upper_95": 0.0009718440594061389,
+      "strict_lt": true,
+      "nonstrict_le": true
+    },
+    {
+      "topology": "dense",
+      "N": 120,
+      "delta_obs": 0.001736798679867868,
+      "ci_upper_95": 0.002310334158415991,
+      "strict_lt": true,
+      "nonstrict_le": true
+    },
+    {
+      "topology": "hierarchical",
+      "N": 30,
+      "delta_obs": 0.00028660760812937447,
+      "ci_upper_95": 0.0007556018759772298,
+      "strict_lt": true,
+      "nonstrict_le": true
+    },
+    {
+      "topology": "hierarchical",
+      "N": 50,
+      "delta_obs": 0.00037898526694768453,
+      "ci_upper_95": 0.0007105973755269224,
+      "strict_lt": true,
+      "nonstrict_le": true
+    },
+    {
+      "topology": "hierarchical",
+      "N": 80,
+      "delta_obs": 0.0014282129967381207,
+      "ci_upper_95": 0.0022581205488967472,
+      "strict_lt": true,
+      "nonstrict_le": true
+    },
+    {
+      "topology": "hierarchical",
+      "N": 120,
+      "delta_obs": 0.0012709871757392577,
+      "ci_upper_95": 0.002186097942271539,
+      "strict_lt": true,
+      "nonstrict_le": true
+    },
+    {
+      "topology": "hierarchical",
+      "N": 160,
+      "delta_obs": 0.002979771661376418,
+      "ci_upper_95": 0.00431107584442667,
+      "strict_lt": false,
+      "nonstrict_le": false
+    },
+    {
+      "topology": "hierarchical",
+      "N": 200,
+      "delta_obs": 0.0037315966677281542,
+      "ci_upper_95": 0.0054918609952475045,
+      "strict_lt": false,
+      "nonstrict_le": false
+    }
+  ]
+}

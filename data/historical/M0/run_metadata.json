@@ -1,0 +1,38 @@
+{
+  "series": "M0",
+  "n_configs": 20,
+  "n_runs_per_config": 200,
+  "total_runs": 4000,
+  "valid_runs": 3940,
+  "elapsed_seconds": 729.79,
+  "timestamp": "2026-05-15T21:52:49",
+  "article": 4,
+  "series_id": "M0",
+  "description": "Single-agent flow_greedy_local — information sufficiency (Bridge R6→Article4)",
+  "timestamp_utc": "2026-05-15T18:52:49Z",
+  "git_commit_hash": "70b07adc4690624fa788238976931743763aa8fa",
+  "python_version": "3.13.5",
+  "random_seed_base": 4200,
+  "N": 50,
+  "M": 200,
+  "T": 100,
+  "mu": 1,
+  "disruption_type": "node_failure",
+  "p_v": 0.2,
+  "K_agents": 1,
+  "r_values_tested": [
+    0,
+    1,
+    2,
+    3,
+    null
+  ],
+  "topologies": [
+    "dense",
+    "hierarchical",
+    "hub",
+    "reserved"
+  ],
+  "regression_tests_passed": true,
+  "hypothesis": "HM0 (= HR6 Article 3 Patch v3.5)"
+}

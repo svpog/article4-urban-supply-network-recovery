@@ -1,0 +1,109 @@
+{
+  "procedure": "Strict IUT per v1.2: one-sided 95% upper bound (one_sided_upper_95pct) < margin",
+  "margin": 0.003,
+  "alpha_one_sided": 0.05,
+  "per_cell": [
+    {
+      "topology": "dense",
+      "N": 30,
+      "delta_obs": 0.0007590759075908,
+      "one_sided_upper_95pct": 0.0010726072607261,
+      "two_sided_ci_upper_95pct": 0.001138613861386,
+      "margin": 0.003,
+      "ni_confirmed_one_sided_strict": true,
+      "ni_confirmed_two_sided_strict": true
+    },
+    {
+      "topology": "dense",
+      "N": 50,
+      "delta_obs": 0.0006435643564355,
+      "one_sided_upper_95pct": 0.0008415841584158,
+      "two_sided_ci_upper_95pct": 0.0008811881188116,
+      "margin": 0.003,
+      "ni_confirmed_one_sided_strict": true,
+      "ni_confirmed_two_sided_strict": true
+    },
+    {
+      "topology": "dense",
+      "N": 80,
+      "delta_obs": 0.0005074257425743,
+      "one_sided_upper_95pct": 0.0008910891089107,
+      "two_sided_ci_upper_95pct": 0.0009716893564354,
+      "margin": 0.003,
+      "ni_confirmed_one_sided_strict": true,
+      "ni_confirmed_two_sided_strict": true
+    },
+    {
+      "topology": "dense",
+      "N": 120,
+      "delta_obs": 0.0017367986798678,
+      "one_sided_upper_95pct": 0.0022361798679867,
+      "two_sided_ci_upper_95pct": 0.0023433374587461,
+      "margin": 0.003,
+      "ni_confirmed_one_sided_strict": true,
+      "ni_confirmed_two_sided_strict": true
+    },
+    {
+      "topology": "hierarchical",
+      "N": 30,
+      "delta_obs": 0.0002866076081293,
+      "one_sided_upper_95pct": 0.0007034914017717,
+      "two_sided_ci_upper_95pct": 0.0007823084940073,
+      "margin": 0.003,
+      "ni_confirmed_one_sided_strict": true,
+      "ni_confirmed_two_sided_strict": true
+    },
+    {
+      "topology": "hierarchical",
+      "N": 50,
+      "delta_obs": 0.0003789852669476,
+      "one_sided_upper_95pct": 0.0006316421115797,
+      "two_sided_ci_upper_95pct": 0.0006790152699481,
+      "margin": 0.003,
+      "ni_confirmed_one_sided_strict": true,
+      "ni_confirmed_two_sided_strict": true
+    },
+    {
+      "topology": "hierarchical",
+      "N": 80,
+      "delta_obs": 0.0014282129967381,
+      "one_sided_upper_95pct": 0.0021616196707386,
+      "two_sided_ci_upper_95pct": 0.0022776619767241,
+      "margin": 0.003,
+      "ni_confirmed_one_sided_strict": true,
+      "ni_confirmed_two_sided_strict": true
+    },
+    {
+      "topology": "hierarchical",
+      "N": 120,
+      "delta_obs": 0.0012709871757392,
+      "one_sided_upper_95pct": 0.0020466070997342,
+      "two_sided_ci_upper_95pct": 0.0021924528781502,
+      "margin": 0.003,
+      "ni_confirmed_one_sided_strict": true,
+      "ni_confirmed_two_sided_strict": true
+    },
+    {
+      "topology": "hierarchical",
+      "N": 160,
+      "delta_obs": 0.0029797716613764,
+      "one_sided_upper_95pct": 0.004140414041404,
+      "two_sided_ci_upper_95pct": 0.0043489743711213,
+      "margin": 0.003,
+      "ni_confirmed_one_sided_strict": false,
+      "ni_confirmed_two_sided_strict": false
+    },
+    {
+      "topology": "hierarchical",
+      "N": 200,
+      "delta_obs": 0.0037315966677281,
+      "one_sided_upper_95pct": 0.0051497849572584,
+      "two_sided_ci_upper_95pct": 0.0054329395176267,
+      "margin": 0.003,
+      "ni_confirmed_one_sided_strict": false,
+      "ni_confirmed_two_sided_strict": false
+    }
+  ],
+  "strict_all_cells_pass": false,
+  "global_verdict": "insufficient_evidence_for_NI_globally"
+}

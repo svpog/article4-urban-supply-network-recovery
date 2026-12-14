@@ -1,0 +1,118 @@
+{
+  "series_id": "U1",
+  "article": 4,
+  "protocol_doc": "docs/U1_Protocol_v1_1.md",
+  "version": "v11.2",
+  "math_core_version": "A5 v1.1 unused; U1 uses its own analytics",
+  "build_date_utc": "2026-12-13",
+  "paired_design": true,
+  "random_seed_base": 70000,
+  "cells": [
+    {
+      "topology": "urban",
+      "N": 80
+    },
+    {
+      "topology": "urban",
+      "N": 160
+    }
+  ],
+  "architectures": [
+    "C1",
+    "C3-greedy",
+    "G3",
+    "L3"
+  ],
+  "M_per_cell": 200,
+  "T_max": 100,
+  "regimes": [
+    "D_random",
+    "D_spatial"
+  ],
+  "spatial_mixture_counts": {
+    "cluster": 67,
+    "arterial": 67,
+    "district": 66
+  },
+  "damage_fraction": 0.2,
+  "alpha_cvar_primary": 0.1,
+  "bootstrap_B": 2000,
+  "data_composition": {
+    "preserved_primary_rows": 1600,
+    "preserved_primary_source_csv": "results/raw/article4/U1/raw_results.csv (SHA: b72b480e3d576427b1a1be654ce88d7a0d0fda8dfa4a27233005a6b241626cef)",
+    "preserved_primary_configs": [
+      "G3",
+      "L3"
+    ],
+    "preserved_primary_production_date_utc": "2026-12-07",
+    "preserved_primary_production_commit": "dda3c3b (internal)",
+    "preserved_primary_trajectories_persisted": false,
+    "preserved_primary_note": "Full Q(t) trajectories for G3 and L3 were not persisted during the 2026-12-07 primary production; the CSV summary metrics (rho, rho_T5, rho_T10, rho_T20, L_T_cumulative_loss, Q_final, tau_95, repair_budget_ok, N_repaired_total, Q_final) are the authoritative record for G3 and L3. Integral-metric verification for G3 and L3 was performed by the primary production audit.",
+    "corrective_v11_2_rows": 1600,
+    "corrective_v11_2_source_csv": "/sessions/rcw-0132ezjjiha7uq1jy6qawsqs/U1_corr_scratch/raw_results.csv (SHA: 9a901dfd414cdd4f0a5de9b6b8ced693f85585d05fa40357e28d70c9b0919ee7)",
+    "corrective_v11_2_configs": [
+      "C1",
+      "C3-greedy"
+    ],
+    "corrective_v11_2_production_date_utc": "2026-12-08 through 2026-12-13",
+    "corrective_v11_2_trajectories_persisted": true,
+    "corrective_v11_2_trajectory_file_N80": "/sessions/rcw-0132ezjjiha7uq1jy6qawsqs/U1_corr_scratch/Q_trajectories_N80.jsonl (SHA: e37f75f98d648c44ad7c0d09bd6cdd33d3b2f3719e8ccfff5e0a2bf9320f1123)",
+    "corrective_v11_2_trajectory_file_N160": "/sessions/rcw-0132ezjjiha7uq1jy6qawsqs/U1_corr_scratch/Q_trajectories_N160.jsonl (SHA: c343fd2a5f45a550ffad29b2d7de97fa2d238e7cea8d7e2b1f475f73cb5b2c0b)",
+    "final_v11_2_combined_rows": 3200,
+    "final_v11_2_combined_csv": "U1_correction_v11_2/aggregated/raw_results.csv (SHA: 34184f05c4b52ec73d627a1545ec77e6620c1c4cc83de5c15d4578b8831b0aae)"
+  },
+  "architecture_specs": {
+    "C1": {
+      "agent_strategy": "offline_oracle",
+      "coordination_mode": "token",
+      "K_agents": 1,
+      "r_visibility": null,
+      "source": "corrective_v11_2"
+    },
+    "C3-greedy": {
+      "agent_strategy": "offline_oracle",
+      "coordination_mode": "central_planner",
+      "K_agents": 3,
+      "r_visibility": null,
+      "source": "corrective_v11_2"
+    },
+    "G3": {
+      "agent_strategy": "coord_greedy",
+      "coordination_mode": "token",
+      "K_agents": 3,
+      "r_visibility": null,
+      "source": "preserved_primary"
+    },
+    "L3": {
+      "agent_strategy": "coord_greedy",
+      "coordination_mode": "token",
+      "K_agents": 3,
+      "r_visibility": 2,
+      "source": "preserved_primary"
+    }
+  },
+  "scenario_identity_audit": "U1_correction_v11_2/reports/U1_Scenario_Identity_Audit_v11_2.json (ALL 15 PASS)",
+  "source_file_hashes_v11_2": {
+    "src/recovery/agents/offline_oracle_agent.py": "9e718c28d58a64ec4ae29f6d93e88ce6f70992d01e375d3c17215adc149dff58",
+    "src/recovery/coordination/central_planner.py": "3cb405dc8a52360a275ceedd41463a34c01d19f6c5d2268cdcd74280c6e24dcd",
+    "src/recovery/coordination/token.py": "cee1a96b6a1f707ec67b811b0759bf0a9c90e3472e0a9fb364d276c5c1200a1c",
+    "src/recovery/agents/__init__.py": "16b0bfa91c0450ab9c78ef9f0259ad75af26e5642046a63862e2df85e1afa127",
+    "src/recovery/coordination/__init__.py": "b1d83f8031727da1c0817eb215a7000ee75102b9f277da18933612538107bb84",
+    "src/experiments/fair_runner.py": "ea6d2a12c7b6e0f89dcd8fade70a1ff9a46cf8027059803e911f2caba3fc1f54",
+    "src/experiments/u1_runner.py": "35814a5635eb6fd5c3fa1d84b5b805d446677bc05bf3681f1b11ea9419a5e617",
+    "src/network/base.py": "15ab045d3b90ddf281126969f86895a65409a4647a9a007ef5afc1c97b4f6343",
+    "src/network/generators/urban.py": "0983a8468aee52e6d9a39fcf051fdc89454ef6a6239372cdf730462bda7d2ff9",
+    "src/disruptions/urban_spatial.py": "f75fe970f46c3741ecddf31b348273fc34f8088bb05b93a5e5d39105004298e8",
+    "src/network/flow.py": "015ead8bfb7e4f90b0db6999edfe69592ea658544cb800fd7402ea00c124f72c",
+    "src/metrics/integral.py": "a64f71ae5437f9fd8d69c4ba2aa93965f30b315040e731759595eaa937d15e43",
+    "src/metrics/stochastic.py": "4b68595eb294f07d239ae78a7034533eb0d8724fb9dfad0728f9c5c4db18f948",
+    "src/metrics/flow.py": "297bf200827855a5918351a258e29f9f96d362cd360b5ef20cc07921959b6a3e",
+    "config/series_U1.yaml": "6c81fa10bcbded2a3e5fe628f08d4a7b54cba23f71d92a006804e12fc057e7da",
+    "config/series_U1_correction_v1.yaml": "6a5e3dcbc9ce1093054de8d2657c15f39408ab8300bfbf1e4c08a81cce7be4ff",
+    "config/series_FAIR.yaml": "a75d11ee62bc6013557a7b285f05e53a308f85f75ac0022f3e84c790f019e7f5",
+    "scripts/u1_correction_v11_2/run_chunk.py": "5108eacc3fae6e01f75994a1a2f37878cf27c55995f7283b8e8083b850de8d06",
+    "scripts/u1_correction_v11_2/run_corrective_with_traj.py": "d54cae33a0648bae5fcef2df0a83cc26afee4767fcd832fd009fed277140128a",
+    "scripts/u1_correction_v11_2/run_corrective.py": "ef9d33e40b110b0eff900fe9b1de3bc95fdfcf0e0ab47d5763b13016e3f94f69"
+  },
+  "_rc3_sanitization_note": "Absolute internal corrective_backup_path removed by RC3 packaging (A4-05 \u00a78). Canonical raw data unchanged."
+}

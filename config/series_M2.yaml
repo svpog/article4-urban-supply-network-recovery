@@ -1,0 +1,72 @@
+series: M2
+description: "Multi-agent K scaling — BCG and AE saturation points"
+article: 4
+depends_on: [M0, M1]
+git_tag_after: "v4.0-M2-results"
+n_runs: 200
+random_seed_base: 4600
+
+network:
+  topology: hierarchical
+  N: 50
+  H: 4
+  b: 3
+  c_base: 100
+  K_res: 2
+  h: 3
+  k_avg: 5.0
+
+disruption:
+  type: node_failure
+  mode: random
+  p_v: 0.20
+
+recovery:
+  strategy: coord_greedy
+  mu: 1
+  w: 0.0
+
+simulation:
+  T_max: 100
+  Q_target_frac: 0.95
+  omega: 1.0
+
+metrics:
+  alpha_cvar: 0.10
+  bootstrap_B: 2000
+
+constants:
+  N: 50
+  p_v: 0.20
+  disruption_type: node_failure
+  T: 100
+  M: 200
+  mu: 1
+  agent_strategy: coord_greedy
+  coordination_mode: token
+  r_visibility: 2
+  alpha_cvar: 0.10
+  bootstrap_B: 2000
+  random_seed_base: 4600
+
+varying:
+  topology: [hierarchical, dense, hub, reserved]
+  K_agents: [1, 2, 3, 5, 10]
+
+benchmarks_from_article3:
+  flow_greedy: results/aggregated/article3/R1_descriptive_statistics.csv
+  random: results/aggregated/article3/R1_descriptive_statistics.csv
+
+benchmarks_from_article4:
+  M0_flow_greedy_local_r2: results/aggregated/article4/M0_descriptive_statistics.csv
+  M1_coord_greedy_K3: results/aggregated/article4/M1_descriptive_statistics.csv
+
+output:
+  raw_dir: results/raw/article4/M2
+  aggregated_dir: results/aggregated/article4
+  figures_dir: results/figures/article4
+
+metadata:
+  r_star_from_M0: 2
+  agent_strategy: coord_greedy
+  coordination_mode: token

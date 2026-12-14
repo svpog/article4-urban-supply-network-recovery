@@ -1,0 +1,125 @@
+========================================================================
+M0 RE-ANALYSIS: IS -> RIG (Patch v4.1)
+========================================================================
+Параметри: N=50, p_v=0.20, T=100, M=200, mu=1, alpha=0.10
+r-значення: {0, 1, 2, 3, inf}; K=1 (single-agent)
+Baseline RIG: rho_CVaR(random_R1), не r=0.
+
+--- SANITY CHECK: r=inf vs R1 Article 3 flow_greedy ---
+    topology  rho_CVaR_M0_inf  rho_CVaR_R1_flow_greedy  delta_abs  passed
+       dense           0.9877                   0.9868     0.0009    True
+hierarchical           0.9547                   0.9583     0.0036    True
+         hub           0.9804                   0.9778     0.0025    True
+    reserved           0.9557                   0.9583     0.0026    True
+
+--- DESCRIPTIVE STATISTICS ---
+    topology   r  n_valid  n_invalid  random_R1_rho_CVaR  rho_CVaR_0.10  rho_CVaR_ci_low  rho_CVaR_ci_high  rho_med  R_rb_med
+       dense   0      200          0              0.9696         0.9700           0.9677            0.9728   0.9909    0.8000
+       dense   1      200          0              0.9696         0.9804           0.9793            0.9820   0.9931    0.8000
+       dense   2      200          0              0.9696         0.9867           0.9855            0.9880   0.9964    0.8000
+       dense   3      200          0              0.9696         0.9877           0.9864            0.9889   0.9966    0.8000
+       dense inf      200          0              0.9696         0.9877           0.9865            0.9889   0.9966    0.8000
+hierarchical   0      193          7              0.9272         0.9550           0.9516            0.9590   0.9796    0.4848
+hierarchical   1      193          7              0.9272         0.9550           0.9516            0.9590   0.9796    0.4848
+hierarchical   2      193          7              0.9272         0.9560           0.9528            0.9597   0.9802    0.4848
+hierarchical   3      193          7              0.9272         0.9562           0.9527            0.9603   0.9805    0.4848
+hierarchical inf      193          7              0.9272         0.9547           0.9502            0.9600   0.9805    0.4848
+         hub   0      200          0              0.9232         0.9718           0.9689            0.9753   0.9911    0.7000
+         hub   1      200          0              0.9232         0.9726           0.9698            0.9759   0.9911    0.7000
+         hub   2      200          0              0.9232         0.9795           0.9775            0.9816   0.9931    0.7000
+         hub   3      200          0              0.9232         0.9807           0.9786            0.9828   0.9939    0.7000
+         hub inf      200          0              0.9232         0.9804           0.9781            0.9827   0.9938    0.7000
+    reserved   0      195          5              0.9139         0.9520           0.9468            0.9577   0.9787    0.4545
+    reserved   1      195          5              0.9139         0.9516           0.9471            0.9571   0.9787    0.4545
+    reserved   2      195          5              0.9139         0.9531           0.9485            0.9580   0.9790    0.4545
+    reserved   3      195          5              0.9139         0.9556           0.9504            0.9611   0.9793    0.4545
+    reserved inf      195          5              0.9139         0.9557           0.9504            0.9606   0.9793    0.4545
+
+--- RIG(r) CURVE (baseline = random_R1) ---
+r                 0      1      2      3    inf
+topology                                       
+hierarchical 101.21 101.21 104.71 105.35 100.00
+dense          1.86  59.31  94.09 100.00 100.00
+hub           85.11  86.42  98.58 100.55 100.00
+reserved      91.26  90.35  93.80  99.75 100.00
+
+--- r* DETERMINATION (search only r in {1,2,3}) ---
+    topology  denominator  valid_denominator  r_star  RIG_at_r_star  reached_finite  visibility_trap  partial_visibility_harmful  r0_gt_random_R1
+       dense       0.0181               True       2        94.0854            True            False                       False             True
+hierarchical       0.0275               True       1       101.2072            True            False                       False             True
+         hub       0.0572               True       1        86.4227            True            False                       False             True
+    reserved       0.0418               True       1        90.3522            True            False                       False             True
+
+--- HYPOTHESES AFTER PATCH v4.1 ---
+HM0 STATUS: CONFIRMED
+HM0b (visibility trap hierarchical): NOT_CONFIRMED
+HM0c (r=0 > random hierarchical): CONFIRMED
+Technical reasons: none
+
+--- VISIBILITY TRAP CHECK ---
+hierarchical: RIG(r=1,2,3) is not negative.
+Interpretation: visibility trap is NOT confirmed on the existing M0 data.
+
+--- PARAMETER FOR M1 ---
+dense: r* = 2
+hierarchical: r* = 1
+hub: r* = 1
+reserved: r* = 1
+Finite-topology consensus r*: 1
+
+--- SPEARMAN r(r, rho) ---
+    topology        metric  n_raw  spearman_r  p_perm
+hierarchical       rho_med    965      0.0274  0.4009
+hierarchical rho_CVaR_0.10     95      0.0490  0.6339
+       dense       rho_med   1000      0.3267  0.0001
+       dense rho_CVaR_0.10    100      0.8310  0.0001
+         hub       rho_med   1000      0.1713  0.0001
+         hub rho_CVaR_0.10    100      0.6641  0.0001
+    reserved       rho_med    975      0.0511  0.1146
+    reserved rho_CVaR_0.10     95      0.2778  0.0079
+
+--- PAIRWISE WILCOXON (Bonferroni corrected) ---
+    topology r_from r_to  n_pairs  median_delta  wilcoxon_stat  p_value  cliffs_delta  p_adj_bonferroni  significant
+hierarchical      0    1      193       0.00000        0.00000      NaN       0.00000               NaN        False
+hierarchical      0    2      193       0.00060     4705.50000  0.00006       0.01452           0.00259         True
+hierarchical      0    3      193       0.00090     5023.50000  0.00000       0.03893           0.00000         True
+hierarchical      0  inf      193       0.00090     4660.00000  0.00000       0.03614           0.00000         True
+hierarchical      1    2      193       0.00060     4705.50000  0.00006       0.01452           0.00259         True
+hierarchical      1    3      193       0.00090     5023.50000  0.00000       0.03893           0.00000         True
+hierarchical      1  inf      193       0.00090     4660.00000  0.00000       0.03614           0.00000         True
+hierarchical      2    3      193       0.00030      902.50000  0.00004       0.02529           0.00153         True
+hierarchical      2  inf      193       0.00030     1048.50000  0.00421       0.02295           0.16833        False
+hierarchical      3  inf      193       0.00000        0.00000  0.99951      -0.00293           1.00000        False
+       dense      0    1      200       0.00218    13691.00000  0.00000       0.21768           0.00000         True
+       dense      0    2      200       0.00554    16110.00000  0.00000       0.45777           0.00000         True
+       dense      0    3      200       0.00574    16653.00000  0.00000       0.49588           0.00000         True
+       dense      0  inf      200       0.00574    16653.00000  0.00000       0.49588           0.00000         True
+       dense      1    2      200       0.00337    12141.00000  0.00000       0.28053           0.00000         True
+       dense      1    3      200       0.00356    12720.00000  0.00000       0.32612           0.00000         True
+       dense      1  inf      200       0.00356    12720.00000  0.00000       0.32612           0.00000         True
+       dense      2    3      200       0.00020     1225.00000  0.00000       0.04768           0.00000         True
+       dense      2  inf      200       0.00020     1225.00000  0.00000       0.04768           0.00000         True
+       dense      3  inf      200       0.00000        0.00000      NaN       0.00000               NaN        False
+         hub      0    1      200       0.00000       36.00000  0.00586       0.00443           0.23437        False
+         hub      0    2      200       0.00198    11026.00000  0.00000       0.18310           0.00000         True
+         hub      0    3      200       0.00277    12720.00000  0.00000       0.23667           0.00000         True
+         hub      0  inf      200       0.00267    12553.50000  0.00000       0.23130           0.00000         True
+         hub      1    2      200       0.00198    10878.00000  0.00000       0.18000           0.00000         True
+         hub      1    3      200       0.00277    12561.00000  0.00000       0.23412           0.00000         True
+         hub      1  inf      200       0.00267    12395.50000  0.00000       0.22885           0.00000         True
+         hub      2    3      200       0.00079     4465.00000  0.00000       0.05615           0.00000         True
+         hub      2  inf      200       0.00069     4095.50000  0.00000       0.05130           0.00000         True
+         hub      3  inf      200      -0.00010       16.00000  0.98044      -0.00435           1.00000        False
+    reserved      0    1      195       0.00000      562.00000  0.99994      -0.01893           1.00000        False
+    reserved      0    2      195       0.00030     5645.00000  0.00376       0.00381           0.15044        False
+    reserved      0    3      195       0.00060     7906.00000  0.00000       0.06559           0.00000         True
+    reserved      0  inf      195       0.00060     7821.50000  0.00000       0.06246           0.00000         True
+    reserved      1    2      195       0.00030     7060.00000  0.00001       0.02128           0.00047         True
+    reserved      1    3      195       0.00060     9072.50000  0.00000       0.08397           0.00000         True
+    reserved      1  inf      195       0.00060     8866.00000  0.00000       0.08042           0.00000         True
+    reserved      2    3      195       0.00030     3538.50000  0.00000       0.06217           0.00000         True
+    reserved      2  inf      195       0.00030     3736.00000  0.00000       0.05915           0.00000         True
+    reserved      3  inf      195       0.00000       33.00000  0.81029      -0.00310           1.00000        False
+
+--- RUN SUMMARY ---
+runs_total=4000, runs_valid=3940, valid_pct=98.50%

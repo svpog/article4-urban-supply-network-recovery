@@ -1,0 +1,89 @@
+{
+  "series": "FAIR",
+  "protocol_version": "v1.2",
+  "run_id": "20261206",
+  "report_date_utc": "2026-12-06T23:13:09.438733+00:00",
+  "git_commit": "ab17afbb5a2d069d2b76817becdd52ad92eb4f68",
+  "git_branch": "article4/fair",
+  "protocol_commit": "ab17afb",
+  "config": {
+    "path": "config/series_FAIR.yaml",
+    "sha256": "a75d11ee62bc6013557a7b285f05e53a308f85f75ac0022f3e84c790f019e7f5",
+    "bytes": 3596
+  },
+  "python": {
+    "version": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+    "platform": "Linux-6.8.0-149-generic-aarch64-with-glibc2.35"
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.9",
+    "networkx": "3.4.2",
+    "yaml": "6.0.4"
+  },
+  "sampling": {
+    "M_per_cell": 200,
+    "cells": 10,
+    "architectures": 6,
+    "total_runs": 12000,
+    "disruption_horizon_T": 100,
+    "seed_scheme": "scenario_id_deterministic"
+  },
+  "statistics": {
+    "bootstrap_B": 10000,
+    "bootstrap_scheme": "paired, shared pair indices across both arms",
+    "primary_metric": "rho_CVaR_0.10_conditional",
+    "sensitivity_metrics": [
+      "rho_CVaR_ES_variant_B",
+      "rho_CVaR_pess_1_over_T",
+      "rho_CVaR_pess_0",
+      "rho_post_disruption_med",
+      "L_T_cumulative_loss_med",
+      "rho_T5_med",
+      "rho_T10_med",
+      "rho_T20_med"
+    ],
+    "alpha": 0.05,
+    "correction": "Holm step-down within each cell (7 members)",
+    "global_rule": "Intersection-Union Test (IUT) across 10 cells for H5"
+  },
+  "artifacts": {
+    "raw": "results/raw/article4/FAIR/raw_results.csv",
+    "aggregated": [
+      "results/aggregated/article4/FAIR_descriptive_statistics.csv",
+      "results/aggregated/article4/FAIR_contrasts.csv",
+      "results/aggregated/article4/FAIR_early_resilience.csv",
+      "results/aggregated/article4/FAIR_global_H5_IUT.json"
+    ],
+    "figures": [
+      "results/figures/article4/FAIR_fig1_cvar_per_cell_uk.png",
+      "results/figures/article4/FAIR_fig1_cvar_per_cell_en.png",
+      "results/figures/article4/FAIR_fig2_delta5_forest_uk.png",
+      "results/figures/article4/FAIR_fig2_delta5_forest_en.png",
+      "results/figures/article4/FAIR_fig3_early_resilience_uk.png",
+      "results/figures/article4/FAIR_fig3_early_resilience_en.png",
+      "results/figures/article4/FAIR_fig4_scaling_uk.png",
+      "results/figures/article4/FAIR_fig4_scaling_en.png",
+      "results/figures/article4/FAIR_fig5_tau_LT_uk.png",
+      "results/figures/article4/FAIR_fig5_tau_LT_en.png"
+    ],
+    "spec_patch": "docs/Math_Spec_Article_4_Patch_v4_10.md"
+  },
+  "verdicts_summary": {
+    "Delta_1_superiority": "10/10 confirmed",
+    "Delta_2_NI_lower_0.002": "10/10 confirmed",
+    "Delta_3_TOST_0.002": "9/10 confirmed (fails hier N=30, composite contrast)",
+    "Delta_4_TOST_0.002": "7/10 confirmed (fails hier N=30, 160, 200)",
+    "Delta_5_NI_upper_0.003": "8/10 confirmed (fails hier N=160, 200)",
+    "Delta_5_global_IUT": "not_confirmed_globally",
+    "Delta_6_superiority": "10/10 confirmed",
+    "Delta_7_superiority": "10/10 confirmed"
+  },
+  "blocked_at_report_time": [
+    "U1 series (urban-logistics)",
+    "New RL training",
+    "Public GitHub/Zenodo release"
+  ]
+}

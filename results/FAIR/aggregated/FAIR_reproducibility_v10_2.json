@@ -1,0 +1,138 @@
+{
+  "series": "FAIR",
+  "protocol_version": "v1.2",
+  "patch_version": "v4.10.2 correction note (follows v4.10.1)",
+  "run_id": "20261206",
+  "report_date_utc": "2026-12-07T10:07:17.422379+00:00",
+  "git_commit_current": "a75e702fbd05261b303994ad00df06100694c8cf",
+  "git_branch": "article4/fair",
+  "protocol_commit_v1_2": "ab17afb",
+  "correction_v10_1_commit": "a75e702",
+  "correction_v10_2_commit": "to_be_added_after_commit",
+  "config": {
+    "path": "config/series_FAIR.yaml",
+    "sha256": "a75d11ee62bc6013557a7b285f05e53a308f85f75ac0022f3e84c790f019e7f5"
+  },
+  "source_file_hashes": {
+    "src/analysis/fair_analysis.py": "91daa219c872564530604d78a941d311438b7da7c613f0996004ca3f09d002a5",
+    "src/experiments/fair_runner.py": "ea6d2a12c7b6e0f89dcd8fade70a1ff9a46cf8027059803e911f2caba3fc1f54",
+    "config/series_FAIR.yaml": "a75d11ee62bc6013557a7b285f05e53a308f85f75ac0022f3e84c790f019e7f5",
+    "config/base_config.yaml": "446fbc69c627eec065f4c41369f1bcf6c613a922e50bdc3f701521e827b1f9f4",
+    "scripts/fair_production_chunked.py": "4b95d690d6f99ca5e45585b262418df75a2fe77e1dcc6552191c167e1ffd9d5c",
+    "scripts/analysis_corrections/fair_v10_1_recompute.py": "ae35f5a81abafeed6fa346cf8dd94bfe91482f7b09e82317c7e19c780e1d527f",
+    "scripts/analysis_corrections/fair_v10_1_figures.py": "2a93b36595ca142ef3618b2a9040a91a7fe7d2def202201a9e10c96e4df51a07",
+    "scripts/analysis_corrections/gen_report_v10_1.py": "acf20c2ea8ed818b0c0bbca53899dbb3577cf0abe2f0f92f38586aff998742d5",
+    "scripts/analysis_corrections/fair_v10_2_corrections.py": "dbe521ba3310a06c71b98d22031b63365a755ca94895a87a0b33af5983ce2581",
+    "scripts/analysis_corrections/fair_fig6_v10_2.py": "ad63377aad1c3609c8262eb625753c819002d3f1ac36bf67e595c34a8fb44d8c"
+  },
+  "python": {
+    "version": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+    "platform": "Linux-6.8.0-149-generic-aarch64-with-glibc2.35"
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.9",
+    "networkx": "3.4.2",
+    "yaml": "6.0.4"
+  },
+  "sampling": {
+    "M_per_cell": 200,
+    "cells": 10,
+    "architectures": 6,
+    "total_runs": 12000,
+    "disruption_horizon_T": 100
+  },
+  "seed_policies_separated": {
+    "scenario_generation": {
+      "scheme": "scenario_id-deterministic in runner: seeds derived from scenario_id (pair_id) + fixed per-cell offset",
+      "implementation": "src/experiments/fair_runner.py (unchanged since v1.2)",
+      "guarantee": "same pair_id yields same network, disruption, and arm ordering across arms"
+    },
+    "bootstrap": {
+      "scheme": "per-contrast SHA-256 of cell_key + contrast_name (cell_seed function)",
+      "implementation": "src/analysis/fair_analysis.py cell_seed() for primary; scripts/analysis_corrections/*.py reuse same scheme",
+      "paired_resampling": "shared pair indices across both arms within one bootstrap replicate"
+    }
+  },
+  "statistics_primary_v1_2": {
+    "bootstrap_B": 2000,
+    "primary_metric": "rho_CVaR_0.10_conditional",
+    "ci_type": "percentile paired-bootstrap",
+    "two_sided_95_CI": "2.5-97.5 percentiles (ci_lower_95, ci_upper_95 columns)",
+    "one_sided_95_bound": "5th and 95th percentiles (one_sided_lower_5pct, one_sided_upper_95pct columns)",
+    "ninety_percent_two_sided_CI_for_TOST": "= [one_sided_lower_5pct, one_sided_upper_95pct] = two one-sided 5% bounds",
+    "alpha": 0.05,
+    "correction": "Holm step-down within each cell (7 members)",
+    "global_rule_H5_strict_IUT": "all cells must satisfy one_sided_upper_95pct < margin (per v1.2, strict). Verdict for this run: insufficient_evidence_for_NI_globally"
+  },
+  "statistics_supplementary_v10_1_and_v10_2": {
+    "calibrated_p_proxy": "sensitivity analysis only: 1/(B+1) convention with boundary-centered null; neither centering nor 1/(B+1) guarantee calibration or FWER control",
+    "paired_CI_for_ES_and_pessimistic_contrasts": "added in v10.2 (FAIR_Delta5_sensitivity_paired_CI_v10_2.csv)",
+    "upper_tail_cumulative_loss": "(T+1)*Delta(T) contrasts added v10.2 (FAIR_uppertail_cumloss_contrasts_v10_2.csv)",
+    "early_CVaR_no_Q0": "CVaR of ((T+1)*rho_T - 1)/T (excluding Q(0)=1); added v10.2",
+    "worst10_jaccard": "Jaccard overlap of worst-10% scenario sets across T in {5,10,20,100}; added v10.2"
+  },
+  "historical_series_actual_K_r_from_configs": {
+    "I1": {
+      "config_path": "config/series_I1.yaml",
+      "K_agents": 3,
+      "agent_strategy": "coord_greedy",
+      "varying": "r_visibility: [2, null]",
+      "scope": "Information value at K=3 (NOT K=1 as earlier incorrectly described in v10.0 and v10.1 reports)"
+    },
+    "M1": {
+      "description": "parallel repair / K-agent baseline"
+    },
+    "M2": {
+      "description": "multi-agent K-scaling: BCG and AE saturation points (NOT 'coordination')"
+    },
+    "M3": {
+      "description": "coordination mechanism comparison (token vs others), base local_greedy (NOT 'scaling')"
+    },
+    "M4": {
+      "description": "Scaling: decentralization cost vs flow_greedy gain (varies N) (NOT 'visibility')"
+    },
+    "M5": {
+      "description": "PPO ceiling check vs informed-greedy oracle (NOT Q-learning or SARSA)"
+    }
+  },
+  "contrast_definitions_confirmed_from_csv": {
+    "Delta_1": "C3-static - C1",
+    "Delta_2": "C3-greedy - C3-static",
+    "Delta_3": "G3 - C3-static",
+    "Delta_4": "G3 - L3",
+    "Delta_5": "C3-greedy - L3",
+    "Delta_6": "L3 - C1",
+    "Delta_7": "L3 - L1",
+    "identity_note": "Delta_5 is NOT equal to -Delta_4 (different pairs: C3-greedy vs G3 as config_a). Prior wording 'Delta_5 = -Delta_4' was erroneous and is retracted in v10.2."
+  },
+  "cvar_range_corrected": {
+    "note": "Prior statement 'all architectures achieve rho_CVaR > 0.95' is incorrect. C1 and L1 drop below 0.95 at hierarchical N >= 120 (C1 hier N=120: 0.9274; L1 hier N=120: 0.9236; C1 hier N=200: 0.8966; L1 hier N=200: 0.8849). Only K=3 architectures sustain rho_CVaR > 0.95 at all cells in the grid."
+  },
+  "artifacts_v10_1": [
+    "results/aggregated/article4/FAIR_early_cvar_contrasts.csv",
+    "results/aggregated/article4/FAIR_architecture_decomposition.csv",
+    "results/aggregated/article4/FAIR_eta_retained_gain.csv",
+    "results/aggregated/article4/FAIR_post_disruption_contrasts.csv",
+    "results/aggregated/article4/FAIR_scaling_spearman_recomputed.csv",
+    "results/aggregated/article4/FAIR_calibrated_pproxy.csv",
+    "results/aggregated/article4/FAIR_global_H5_IUT_strict.json"
+  ],
+  "artifacts_v10_2_new": [
+    "results/aggregated/article4/FAIR_global_H5_IUT_onesided_v10_2.json",
+    "results/aggregated/article4/FAIR_TOST_90ci_H3_H4.csv",
+    "results/aggregated/article4/FAIR_Delta5_sensitivity_paired_CI_v10_2.csv",
+    "results/aggregated/article4/FAIR_early_cvar_no_Q0_v10_2.csv",
+    "results/aggregated/article4/FAIR_uppertail_cumloss_contrasts_v10_2.csv",
+    "results/aggregated/article4/FAIR_worst10_jaccard_v10_2.csv",
+    "results/figures/article4/FAIR_fig6_decomposition_v10_2_{uk,en}.{png,pdf}"
+  ],
+  "blocked_at_report_time": [
+    "U1 production (specification under preparation)",
+    "New RL training",
+    "Public GitHub/Zenodo release",
+    "Article rewrite"
+  ]
+}

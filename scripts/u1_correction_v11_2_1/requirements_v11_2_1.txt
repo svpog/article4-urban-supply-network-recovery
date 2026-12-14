@@ -1,0 +1,6 @@
+# Minimum dependencies to reproduce U1 v11.2.1 statistical analysis
+numpy>=1.22
+pandas>=1.5,<3.0
+# Optional (for Q_curves.parquet reading; only needed if trajectory recomputation):
+pyarrow>=10
+# Standard libraries used: hashlib, json, pathlib, argparse

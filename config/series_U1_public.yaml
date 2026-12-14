@@ -1,0 +1,105 @@
+# series_U1_public.yaml
+#
+# Canonical public U1 (urban logistics) configuration for Article 4.
+#
+# Supersedes the originally-shipped `series_U1.yaml`, which carried an
+# erroneous architecture row for C1 and C3-greedy
+# (coord_greedy + token at K=1, token + K=3) and was later replaced by
+# the FAIR-aligned architectures via the corrective pass U1 v11.2.
+#
+# This public config applies the FAIR-aligned architectures to all four
+# arms in a single file, so that a public user runs a single config:
+#
+#     C1        : offline_oracle + token,          K=1, r=inf
+#     C3-greedy : offline_oracle + central_planner, K=3, r=inf
+#     G3        : coord_greedy  + token,            K=3, r=inf
+#     L3        : coord_greedy  + token,            K=3, r=2
+#
+# series_id is kept "U1" and random_seed_base is kept 70000 so that
+# scenarios (graph + damage seeds) remain byte-identical to the frozen
+# U1 v11.2.1 production dataset.
+#
+# Non-architecture parameters (grid, network, disruption, recovery,
+# simulation, metrics) are byte-identical to series_U1_correction_v1.yaml
+# which itself was byte-identical to the original series_U1.yaml for
+# everything outside the architectures block.
+
+series: U1
+description: "U1 — Urban Logistics (CANONICAL public v1.0): FAIR-aligned architectures. Scenarios and seeds identical to U1 v11.2.1 production."
+article: 4
+protocol_doc: docs/U1/U1_Protocol_v1_1.md
+depends_on: [FAIR]
+paired_design: true
+random_seed_base: 70000
+
+grid:
+  N: [80, 160]
+  M: 200
+  horizons: [5, 10, 20, 100]
+
+architectures:
+  - id: C1
+    label: "K=1 FAIR-aligned offline_oracle + token"
+    agent_strategy: offline_oracle
+    coordination_mode: token
+    K_agents: 1
+    r_visibility: null
+  - id: C3-greedy
+    label: "K=3 FAIR-aligned offline_oracle + central_planner / virtual state update"
+    agent_strategy: offline_oracle
+    coordination_mode: central_planner
+    K_agents: 3
+    r_visibility: null
+  - id: G3
+    label: "K=3 distributed full-visibility coord_greedy + token (seeded ties)"
+    agent_strategy: coord_greedy
+    coordination_mode: token
+    K_agents: 3
+    r_visibility: null
+  - id: L3
+    label: "K=3 distributed local-radius r=2 coord_greedy + token (integer-ID ties)"
+    agent_strategy: coord_greedy
+    coordination_mode: token
+    K_agents: 3
+    r_visibility: 2
+
+network:
+  topology: urban
+  c_base: 100
+  arterial_c_factor: 2.0
+  reserve_c_factor: 0.5
+  reserve_fraction: 0.05
+  k_nn_intra: 4
+  max_retries_F0: 10
+
+disruption:
+  regimes: [D_random, D_spatial]
+  spatial_mixture:
+    cluster: 67
+    arterial: 67
+    district: 66
+  damage_fraction: 0.20
+
+recovery:
+  strategy: coord_greedy
+  mu: 1
+  w: 0.0
+
+simulation:
+  T_max: 100
+  Q_target_frac: 0.95
+  omega: 1.0
+
+metrics:
+  alpha_cvar: 0.10
+  bootstrap_B: 2000
+
+output:
+  raw_dir: results/reproduced/U1_public/raw
+  aggregated_dir: results/reproduced/U1_public/aggregated
+  figures_dir: results/reproduced/U1_public/figures
+
+# Provenance note: two historical configs are kept under
+# config/historical/ for reproducibility audit only — NOT for new runs:
+#   historical/series_U1_superseded.yaml   (the original erroneous arches)
+#   historical/series_U1_correction_v1.yaml (the 2-arch corrective pass)

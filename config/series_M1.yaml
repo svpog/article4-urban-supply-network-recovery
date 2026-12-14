@@ -1,0 +1,72 @@
+series: M1
+description: "Multi-agent recovery — baseline strategy comparison"
+article: 4
+depends_on: [M0]
+git_tag_after: "v4.0-M1-results"
+n_runs: 200
+random_seed_base: 4400
+
+network:
+  topology: hierarchical
+  N: 50
+  H: 4
+  b: 3
+  c_base: 100
+  K_res: 2
+  h: 3
+  k_avg: 5.0
+
+disruption:
+  type: node_failure
+  mode: random
+  p_v: 0.20
+
+recovery:
+  strategy: random_agent
+  mu: 1
+  w: 0.0
+
+simulation:
+  T_max: 100
+  Q_target_frac: 0.95
+  omega: 1.0
+
+metrics:
+  alpha_cvar: 0.10
+  bootstrap_B: 2000
+
+constants:
+  N: 50
+  p_v: 0.20
+  disruption_type: node_failure
+  T: 100
+  M: 200
+  mu: 1
+  K_agents: 3
+  r_visibility: 2
+  alpha_cvar: 0.10
+  bootstrap_B: 2000
+  random_seed_base: 4400
+
+varying:
+  topology: [hierarchical, dense, hub, reserved]
+  agent_strategy:
+    - random_agent
+    - local_greedy
+    - local_centrality
+    - coord_greedy
+
+benchmarks_from_article3:
+  flow_greedy: results/aggregated/article3/R1_descriptive_statistics.csv
+  random: results/aggregated/article3/R1_descriptive_statistics.csv
+
+output:
+  raw_dir: results/raw/article4/M1
+  aggregated_dir: results/aggregated/article4
+  figures_dir: results/figures/article4
+
+coordination:
+  random_agent: independent
+  local_greedy: independent
+  local_centrality: independent
+  coord_greedy: token

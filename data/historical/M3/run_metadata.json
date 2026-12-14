@@ -1,0 +1,54 @@
+{
+  "article": 4,
+  "series_id": "M3",
+  "description": "Coordination mechanism comparison (local_greedy base)",
+  "depends_on": [
+    "M1",
+    "M2"
+  ],
+  "timestamp_utc": "2026-05-20T19:23:57Z",
+  "git_commit_hash": "20ee3e0afdc59450920e83ff484d3371bb92352d",
+  "python_version": "3.13.5",
+  "N": 50,
+  "M": 800,
+  "T": 100,
+  "mu": 1,
+  "K_agents": 3,
+  "K_values_tested": [
+    3
+  ],
+  "r_visibility": 2,
+  "disruption_type": "node_failure",
+  "p_v": 0.2,
+  "topologies": [
+    "dense",
+    "hierarchical",
+    "hub",
+    "reserved"
+  ],
+  "strategies_tested": [
+    "local_greedy"
+  ],
+  "coordination_modes": [
+    "auction",
+    "broadcast",
+    "independent",
+    "token"
+  ],
+  "benchmark_flow_greedy_r1": {
+    "dense": 0.9868316831683168,
+    "hierarchical": 0.9583291662499582,
+    "hub": 0.9778064806480646,
+    "reserved": 0.9582624929159582
+  },
+  "benchmark_random_r1": {
+    "dense": 0.9696435643564356,
+    "hierarchical": 0.9272260559389272,
+    "hub": 0.9231845184518452,
+    "reserved": 0.9138780544721138
+  },
+  "r_star_from_M0": 2,
+  "elapsed_seconds": 714.6,
+  "K_star_from_M2": 3,
+  "base_agent_strategy": "local_greedy"
+}

@@ -1,0 +1,129 @@
+series: FAIR
+description: "Fairness/decentralization cost: C1 vs C3-static vs C3-greedy vs L1 vs G3 vs L3 (paired)"
+article: 4
+depends_on: [M0, M1, M2, M3, I1, M4, M4ext, M5ceiling]
+paired_design: true
+git_tag_after: "v4.0-FAIR-results"
+n_runs: 200              # M per cell (v1.1: 200 for ALL cells after precision analysis)
+random_seed_base: 10000  # new namespace, independent of all prior series
+
+network:
+  topology: hierarchical
+  N: 50
+  H: 4
+  b: 3
+  c_base: 100
+  K_res: 2
+  h: 3
+  k_avg: 5.0
+
+disruption:
+  type: node_failure
+  mode: random
+  p_v: 0.20
+
+recovery:
+  strategy: coord_greedy   # default; overridden per architecture
+  mu: 1
+  w: 0.0
+
+simulation:
+  T_max: 100
+  Q_target_frac: 0.95
+  omega: 1.0
+
+metrics:
+  alpha_cvar: 0.10
+  bootstrap_B: 2000
+
+constants:
+  p_v: 0.20
+  disruption_type: node_failure
+  T: 100
+  M: 200
+  mu: 1
+  alpha_cvar: 0.10
+  bootstrap_B: 2000
+  random_seed_base: 10000
+  Q_target_frac: 0.95
+
+# 10 (topology, N) cells = 6 hier + 4 dense (same grid as M4 + M4ext)
+varying:
+  cells:
+    - {topology: hierarchical, N: 30}
+    - {topology: hierarchical, N: 50}
+    - {topology: hierarchical, N: 80}
+    - {topology: hierarchical, N: 120}
+    - {topology: hierarchical, N: 160}
+    - {topology: hierarchical, N: 200}
+    - {topology: dense, N: 30}
+    - {topology: dense, N: 50}
+    - {topology: dense, N: 80}
+    - {topology: dense, N: 120}
+
+# 6 architectures; all run on the same base scenario per paired_id
+architectures:
+  - id: C1
+    label: "Central K=1 full-info static"
+    agent_strategy: offline_oracle
+    coordination_mode: token    # with K=1 the coordinator is a no-op mutex
+    K_agents: 1
+    r_visibility: null          # offline_oracle uses full graph regardless
+  - id: C3-static
+    label: "Central K=3 full-info static"
+    agent_strategy: offline_oracle
+    coordination_mode: token
+    K_agents: 3
+    r_visibility: null
+  - id: C3-greedy
+    label: "Central K=3 full-info greedy (virtual update)"
+    agent_strategy: offline_oracle
+    coordination_mode: central_planner
+    K_agents: 3
+    r_visibility: null
+  - id: L1
+    label: "Local K=1 r=2"
+    agent_strategy: coord_greedy
+    coordination_mode: independent
+    K_agents: 1
+    r_visibility: 2
+  - id: G3
+    label: "Global K=3 full-info distributed token"
+    agent_strategy: coord_greedy
+    coordination_mode: token
+    K_agents: 3
+    r_visibility: null          # r=inf -> same gain-ranking info as C3-static
+  - id: L3
+    label: "Local K=3 r=2 token"
+    agent_strategy: coord_greedy
+    coordination_mode: token
+    K_agents: 3
+    r_visibility: 2
+
+benchmarks_from_article4:
+  M0: results/aggregated/article4/M0_descriptive_statistics.csv
+  M4: results/aggregated/article4/M4_scaling.csv
+  I1: results/aggregated/article4/I1_descriptive_statistics.csv
+
+output:
+  raw_dir: results/raw/article4/FAIR
+  aggregated_dir: results/aggregated/article4
+  figures_dir: results/figures/article4
+
+protocol:
+  version: "1.1"
+  file: docs/FAIR_Protocol_v1_1.md
+  locks:
+    primary_endpoint: "Delta_5 = J(C3-greedy) - J(L3), CVaR_0.10, variant A"
+    margins:
+      eps_2: 0.002        # NI: Delta_2 = J(C3-greedy) - J(C3-static)
+      eps_3: 0.002        # TOST: Delta_3 = J(G3) - J(C3-static)
+      eps_4: 0.002        # TOST: Delta_4 = J(G3) - J(L3)
+      eps_5: 0.003        # NI: Delta_5 = J(C3-greedy) - J(L3)
+    alpha_family: 0.05
+    holm_within_cell: true
+    iut_across_cells_for_H5: true
+    T_primary: 100
+    T_early: [5, 10, 20]   # exploratory, no margins
+    pessimistic_cvar_default: "1_over_T_plus_1"   # = 1/(T+1) under Q(0)=1
+    pessimistic_cvar_extreme: 0.0

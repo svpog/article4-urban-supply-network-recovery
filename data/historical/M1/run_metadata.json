@@ -1,0 +1,49 @@
+{
+  "article": 4,
+  "series_id": "M1",
+  "description": "Multi-agent recovery — baseline strategy comparison",
+  "depends_on": "M0 (r*=2 from Patch v4.2)",
+  "timestamp_utc": "2026-05-20T09:21:32Z",
+  "git_commit_hash": "8d9e217e542332d907a4598c792bef3e4b005dd8",
+  "python_version": "3.13.5",
+  "N": 50,
+  "M": 200,
+  "T": 100,
+  "mu": 1,
+  "K_agents": 3,
+  "r_visibility": 2,
+  "disruption_type": "node_failure",
+  "p_v": 0.2,
+  "topologies": [
+    "dense",
+    "hierarchical",
+    "hub",
+    "reserved"
+  ],
+  "strategies_tested": [
+    "coord_greedy",
+    "local_centrality",
+    "local_greedy",
+    "random_agent"
+  ],
+  "coordination_modes": {
+    "coord_greedy": "token",
+    "local_centrality": "independent",
+    "local_greedy": "independent",
+    "random_agent": "independent"
+  },
+  "benchmark_flow_greedy_r1": {
+    "dense": 0.9868316831683168,
+    "hierarchical": 0.9583291662499582,
+    "hub": 0.9778064806480646,
+    "reserved": 0.9582624929159582
+  },
+  "benchmark_random_r1": {
+    "dense": 0.9696435643564356,
+    "hierarchical": 0.9272260559389272,
+    "hub": 0.9231845184518452,
+    "reserved": 0.9138780544721138
+  },
+  "r_star_from_M0": 2,
+  "elapsed_seconds": 642.15
+}

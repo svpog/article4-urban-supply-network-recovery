@@ -1,0 +1,5 @@
+topology,rank1,rank1_rho_CVaR,rank2,rank2_rho_CVaR,rank3,rank3_rho_CVaR,rank4,rank4_rho_CVaR
+hierarchical,coord_greedy,0.9820297819255612,random_agent,0.9671704012506511,local_greedy,0.9554376490280607,local_centrality,0.9482053468504746
+dense,coord_greedy,0.9929108910891088,random_agent,0.9852970297029706,local_greedy,0.984910891089109,local_centrality,0.9729801980198017
+hub,coord_greedy,0.9874202891696975,local_greedy,0.977805198211587,local_centrality,0.9709789361171479,random_agent,0.9673179985058484
+reserved,coord_greedy,0.9826816014934828,random_agent,0.9672900623395672,local_greedy,0.9567690102343567,local_centrality,0.9502083541687502
